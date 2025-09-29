@@ -1,0 +1,69 @@
+import React, { useState } from 'react'
+import { Link } from 'react-router-dom'
+import { Notebook, Landmark , Menu, X} from 'lucide-react'
+
+const Navbar = () => {
+ const [click, setCLick] = useState(false);
+ const handleClick = () => {
+   setCLick(!click)
+ }
+  const content = <>
+    <div className='md:hidden block absolute top-23 w-full left-0 right-0 bg-blue-600 transition rounded-2xl'>
+         
+      <ul className='text-center text-xl p-20 '>
+        <Link to="/about" > <li className='my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900'>About</li></Link> 
+        <Link to="/features" ><li className='my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Features</li></Link> 
+        <Link to="/pricing" ><li className='my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Pricing</li></Link>  
+     
+
+        <Link to="/login" ><li className='my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Sign in</li></Link>
+        <Link to="/signup" ><li className='my-4 py-4 bg-amber-50 text-blue-600 rounded-full hover:opacity-85'>Get started today</li></Link>
+      </ul>
+          
+    </div>
+  </>
+  return (
+    <nav>
+      <div>
+        <div className='h-10vh flex justify-between px-5 lg:px-20 py-8 '>
+          <div className="flex items-center ">
+            <Link to="/" className='flex text-2xl '>
+              <Landmark className='h-8 w-10  text-blue-600 '/>
+              <div className='flex items-center'>
+                <span className='font-bold'>Tax</span>
+                <span className='text-blue-600 font-extrabold'>PaL</span>
+              </div>
+            </Link> 
+          </div>
+
+          <div className='lg:flex  md:flex  items-center justify-end  font-normal hidden' >
+            <div className=''>
+              <ul className='flex items-center gap-8 lg:mr-10 md:mr-10 mr-16 '>
+                <Link to="/about" > <li>About</li></Link> 
+                <Link to="/features" ><li>Features</li></Link> 
+                <Link to="/pricing" ><li>Pricing</li></Link>  
+              
+        
+                <Link to="/login" ><li>Sign in</li></Link>
+                <Link to="/signup" className=' bg-blue-600 p-3 text-amber-50 rounded-full hover:opacity-85' ><li>Get started today</li></Link>
+               
+              </ul>
+            </div>
+          </div>
+
+
+          <div className='md:hidden'>
+            {click && content}
+          </div>
+
+          <button className='block md:hidden  transition' onClick={handleClick}>
+            {click ? <X/> : <Menu/>}
+          </button>
+        </div>
+      </div>
+      
+    </nav>
+  );
+}
+
+export default Navbar
