@@ -1,12 +1,32 @@
 import React, { useState } from 'react'
-import { Link } from 'react-router-dom'
-import { Notebook, Landmark , Menu, X} from 'lucide-react'
+import { Link, useNavigate } from 'react-router-dom'
+import { Landmark , Menu, X, User, LogOut} from 'lucide-react'
+import {useAuth} from '../context/AuthContext'
 
 const Navbar = () => {
+
+  const {currentUser, logout} = useAuth();
+  const navigate = useNavigate();
+
+
+  const handleLogout = async () => {
+    try{
+      await logout();
+      navigate('/logout');
+    }catch(error){
+      console.error("failed to logout" , error);
+    }
+
+  }
+
+
  const [click, setCLick] = useState(false);
- const handleClick = () => {
-   setCLick(!click)
- }
+
+  const handleClick = () => {
+    setCLick(!click)
+  }
+
+
   const content = <>
     <div className='md:hidden block absolute top-23 w-full left-0 right-0 bg-blue-600 transition rounded-2xl'>
          
@@ -25,43 +45,74 @@ const Navbar = () => {
   return (
     <nav>
       <div>
-        <div className='h-10vh flex justify-between px-5 lg:px-20 py-8 '>
+        <div className="h-10vh flex justify-between px-5 lg:px-20 py-8 ">
           <div className="flex items-center ">
-            <Link to="/" className='flex text-2xl '>
-              <Landmark className='h-8 w-10  text-blue-600 '/>
-              <div className='flex items-center'>
-                <span className='font-bold'>Tax</span>
-                <span className='text-blue-600 font-extrabold'>PaL</span>
+            <Link to="/" className="flex text-2xl ">
+              <Landmark className="h-8 w-10  text-blue-600 " />
+              <div className="flex items-center">
+                <span className="font-bold">Tax</span>
+                <span className="text-blue-600 font-extrabold">PaL</span>
               </div>
-            </Link> 
+            </Link>
           </div>
 
-          <div className='lg:flex  md:flex  items-center justify-end  font-normal hidden' >
-            <div className=''>
-              <ul className='flex items-center gap-8 lg:mr-10 md:mr-10 mr-16 '>
-                <Link to="/about" > <li>About</li></Link> 
-                <Link to="/features" ><li>Features</li></Link> 
-                <Link to="/pricing" ><li>Pricing</li></Link>  
-              
-        
-                <Link to="/login" ><li>Sign in</li></Link>
-                <Link to="/signup" className=' bg-blue-600 p-3 text-amber-50 rounded-full hover:opacity-85' ><li>Get started today</li></Link>
-               
-              </ul>
-            </div>
-          </div>
+          {currentUser ? (
+            <>
+              <div className='flex space-x-4'>
+                <div className="flex items-center text-sm text-gray-600">
+                  <User className="h-4 w-4 mr-1" />
+                  <span className="hidden md:inline">{currentUser.email}</span>
+                </div>
+                <button
+                  className="flex items-center text-sm text-gray-600 hover:text-blue-600 transition-colors cursor-pointer"
+                  onClick={handleLogout}
+                >
+                  <LogOut />
+                  <span>Log out</span>
+                </button>
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="lg:flex  md:flex  items-center justify-end  font-normal hidden">
+                <div className="">
+                  <ul className="flex items-center gap-8 lg:mr-10 md:mr-10 mr-16 ">
+                    <Link to="/about">
+                      {" "}
+                      <li>About</li>
+                    </Link>
+                    <Link to="/features">
+                      <li>Features</li>
+                    </Link>
+                    <Link to="/pricing">
+                      <li>Pricing</li>
+                    </Link>
 
+                    <Link to="/login">
+                      <li>Sign in</li>
+                    </Link>
+                    <Link
+                      to="/signup"
+                      className=" bg-blue-600 p-3 text-amber-50 rounded-full hover:opacity-85"
+                    >
+                      <li>Get started today</li>
+                    </Link>
+                  </ul>
+                </div>
+              </div>
 
-          <div className='md:hidden'>
-            {click && content}
-          </div>
+              <div className="md:hidden">{click && content}</div>
 
-          <button className='block md:hidden  transition' onClick={handleClick}>
-            {click ? <X/> : <Menu/>}
-          </button>
+              <button
+                className="block md:hidden  transition"
+                onClick={handleClick}
+              >
+                {click ? <X /> : <Menu />}
+              </button>
+            </>
+          )}
         </div>
       </div>
-      
     </nav>
   );
 }

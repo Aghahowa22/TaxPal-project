@@ -8,9 +8,30 @@ import { Route, Routes, Navigate , replace} from "react-router-dom"
 import About from "./routes/About";
 import Features from "./routes/Features";
 import Pricing from "./routes/Pricing";
+import { Landmark } from "lucide-react";
+import { useAuth } from "./context/AuthContext";
+import ProtectedRoute from "./component/ProtectedRoute";
 
 
 function App() {
+
+  // imported state from Authcontext
+
+  const {currentUser, loading} = useAuth();
+
+  if(loading){
+    return (
+      <div className="min-h-screen bg-slate-50 flex items-center justify-center">
+        <div className="flex justify-center items-center text-5xl ">
+          <Landmark className="h-10 w-12 text-blue-600 " />
+          <div className="flex items-center">
+            <span className="font-bold">Tax</span>
+            <span className="text-blue-600 font-extrabold">PaL</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <>
@@ -19,49 +40,56 @@ function App() {
         <Route
           path="/"
           element={
-            <Landing />
+            currentUser ? <Navigate to="/dashboard" replace /> : <Landing />
           }
         />
+
         <Route
           path="/about"
           element={
-             <About />
+            currentUser ? <Navigate to="/dashboard" replace /> : <About />
           }
         />
+
         <Route
           path="/features"
           element={
-             <Features />
+            currentUser ? <Navigate to="/dashboard" replace /> : <Features />
           }
         />
+
         <Route
           path="/pricing"
           element={
-             <Pricing />
+            currentUser ? <Navigate to="/dashboard" replace /> : <Pricing />
           }
         />
+
         <Route
           path="/login"
           element={
-             <Login />
+            currentUser ? <Navigate to="/dashboard" replace /> : <Login />
           }
         />
+
         <Route
           path="/signup"
           element={
-             <Signup />
+            currentUser ? <Navigate to="/dashboard" replace /> : <Signup />
           }
         />
 
         <Route
           path="/dashboard"
           element={
-              <div>
+            <ProtectedRoute>
+              <div className="container mx-auto px-4 py-8">
                 <Dashboard />
               </div>
-          
+            </ProtectedRoute>
           }
         />
+        
       </Routes>
     </>
   );
