@@ -78,7 +78,6 @@ const Navbar = () => {
                 <div className="">
                   <ul className="flex items-center gap-8 lg:mr-10 md:mr-10 mr-16 ">
                     <Link to="/about">
-                      {" "}
                       <li>About</li>
                     </Link>
                     <Link to="/features">

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Landmark } from "lucide-react";
+import { CaseUpper, Landmark } from "lucide-react";
 import signup_photo from "../assets/close-meeting.jpg";
 import { useAuth } from "../context/AuthContext";
 

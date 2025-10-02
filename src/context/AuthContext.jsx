@@ -3,8 +3,11 @@ import React, { createContext, useContext, useState, useEffect } from "react";
 import {
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
+  GoogleAuthProvider,
   signOut,
   onAuthStateChanged,
+  signInWithPopup,
+  sendPasswordResetEmail,
 } from "firebase/auth";
 
 import { auth } from "../../firebaseconfig";
@@ -50,6 +53,23 @@ export function AuthProvider({ children }) {
     }
   }
 
+
+  // google login servie from firebase
+  async function googleLogin () {
+    const provider = new GoogleAuthProvider();
+    const result = await signInWithPopup(auth, provider);
+    return result;
+
+  }
+
+  // password reset function
+
+  async function passwordReset(email) {
+    return sendPasswordResetEmail(auth,email);
+
+  };
+
+
   // signout from dashboard functon
 
   async function logout() {
@@ -78,6 +98,8 @@ export function AuthProvider({ children }) {
 
   const value = {
     currentUser,
+    passwordReset,
+    googleLogin,
     logout,
     signup,
     login,

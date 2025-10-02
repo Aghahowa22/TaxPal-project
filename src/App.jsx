@@ -11,6 +11,7 @@ import Pricing from "./routes/Pricing";
 import { Landmark } from "lucide-react";
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./component/ProtectedRoute";
+import ForgotPassword from "./routes/ForgotPassword";
 
 
 function App() {
@@ -80,6 +81,13 @@ function App() {
         />
 
         <Route
+          path="/forgotpassword"
+          element={
+            currentUser ? <Navigate to="/dashboard" replace /> : <ForgotPassword/>
+          }
+        />
+
+        <Route
           path="/dashboard"
           element={
             <ProtectedRoute>
@@ -89,7 +97,6 @@ function App() {
             </ProtectedRoute>
           }
         />
-        
       </Routes>
     </>
   );
