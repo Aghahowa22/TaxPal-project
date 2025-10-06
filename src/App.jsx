@@ -19,7 +19,7 @@ function App() {
   // imported state from Authcontext
 
   const {currentUser, loading} = useAuth();
-
+  // loaidng before the app starts
   if(loading){
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
@@ -33,7 +33,7 @@ function App() {
       </div>
     );
   }
-
+ //  all navigation bar route
   return (
     <>
       <Navbar />
@@ -86,7 +86,7 @@ function App() {
             currentUser ? <Navigate to="/dashboard" replace /> : <ForgotPassword/>
           }
         />
-
+       {/* protected route on the dashboard route */}
         <Route
           path="/dashboard"
           element={

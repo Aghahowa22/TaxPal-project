@@ -1,40 +1,49 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { CaseUpper, Landmark } from "lucide-react";
-import signup_photo from "../assets/close-meeting.jpg";
+import { CaseUpper, Landmark, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
+import SwiperHook from "../component/SwiperHook";
 
 const Signup = () => {
-
+  // name input states
   const [firstName, setFirsttName] = useState('');
   const [lastName, setLastName] = useState('');
-
+  // email and password input state
   const [email, setEmail] = useState('');
   const [password, setPassword] =useState('');
-
+  // confrim password input state
   const [confirmPassword, setConfirmPassword] = useState('');
-
+  // displayed errors states
   const [loading, setLoading] = useState();
   const [error, setError] = useState();
+  // visible password states and functions
+  const [showPassword, setShowPassword] = useState(false);
+  const handleVisiblePassword = () => {
+      setShowPassword(!showPassword);
+  }
+  const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
+  const handleVisiblePasswordConfirm = () => {
+    setShowPasswordConfirm(!showPasswordConfirm);
 
+  }
   // imported states from AuthContext
   const {signup} = useAuth();
   const navigate = useNavigate();
 
-
+  // form submit function
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError('');
 
     if(!firstName || !lastName || !email || !password || !confirmPassword){
-      return setError("please fill all fields!")
+      return setError("Please fill all fields!")
     }
 
     if(password !== confirmPassword){
-      return setError("password do not match!")
+      return setError("Passwords do not match!")
     }
     if(password.length < 8){
-      return setError("password must be at least 8 characters")
+      return setError("Password must be at least 8 characters")
     }
 
     try{
@@ -63,7 +72,7 @@ const Signup = () => {
                 <span className="text-blue-600 font-extrabold">PaL</span>
               </div>
             </div>
-
+            {/* form header */}
             <div>
               <h4 className="text-center text-lg font-bold">
                 Get started for free
@@ -76,9 +85,10 @@ const Signup = () => {
                 to your account.
               </p>
             </div>
-
+            {/* form and data including name inputs, password input and email inputs */}
             <div className="w-full flex justify-items-center items-center py-4">
               <form onSubmit={handleSubmit}>
+                {/* displayed erros on the form */}
                 {error && (
                   <div className="bg-red-50 text-red-700 p-3 rounded-md mb-4 text-sm">
                     {error}
@@ -138,21 +148,36 @@ const Signup = () => {
                       onChange={(e) => setEmail(e.target.value)}
                     />
 
-                    <label
-                      htmlFor="password"
-                      className="block text-sm font-medium mb-1"
-                    >
-                      Password
-                    </label>
-                    <input
-                      id="password"
-                      type="password"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                      placeholder="********"
-                      required
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
+                    <div>
+                      <label
+                        htmlFor="password"
+                        className="block text-sm font-medium mb-1"
+                      >
+                        Password
+                      </label>
+                      <div className="flex relative">
+                        <input
+                          id="password"
+                          type={showPassword ? "text" : "password"}
+                          className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
+                          placeholder="********"
+                          required
+                          value={password}
+                          onChange={(e) => setPassword(e.target.value)}
+                        />
+                        <div
+                          onClick={handleVisiblePassword}
+                          className="absolute  bottom-[25%] left-[90%] cursor-pointer"
+                        >
+                          {/* show password icon and function */}
+                          {showPassword ? (
+                            <Eye className="h-6 w-5 text-gray-500" />
+                          ) : (
+                            <EyeOff className="h-6 w-5 text-gray-500" />
+                          )}
+                        </div>
+                      </div>
+                    </div>
 
                     <label
                       htmlFor="confirmpassword"
@@ -160,17 +185,31 @@ const Signup = () => {
                     >
                       Confirm Password
                     </label>
-                    <input
-                      id="confirmpassword"
-                      type="password"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                      placeholder="********"
-                      required
-                      value={confirmPassword}
-                      onChange={(e) => setConfirmPassword(e.target.value)}
-                    />
+                    <div className="flex relative">
+                      <input
+                        id="confirmpassword"
+                        type={showPasswordConfirm ? "text" : "password"}
+                        className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
+                        placeholder="********"
+                        required
+                        value={confirmPassword}
+                        onChange={(e) => setConfirmPassword(e.target.value)}
+                      />
+                      {/* visible confirm password function */}
+                      <div
+                        onClick={handleVisiblePasswordConfirm}
+                        className="absolute  bottom-[25%] left-[90%] cursor-pointer"
+                      >
+                        {/* show password icon and function */}
+                        {showPasswordConfirm ? (
+                          <Eye className="h-6 w-5 text-gray-500" />
+                        ) : (
+                          <EyeOff className="h-6 w-5 text-gray-500" />
+                        )}
+                      </div>
+                    </div>
                   </div>
-
+                  {/* form submit button */}
                   <button
                     className="w-full bg-blue-600 text-white py-2
                       rounded-md hover:bg-blue-700 transition-colors focus:outline-none
@@ -179,17 +218,20 @@ const Signup = () => {
                     type="submit"
                     disabled={loading}
                   >
-                    {loading ? "creating Account..." : "Sign Up"}
+                    {loading ? "Creating Account..." : "Sign Up"}
                   </button>
                 </div>
+                <p className="text-gray-5 text-[10px] flex justify-center py-1">
+                  Note: Password must contain uppercase,lowercase,numeric and
+                  non alphanumeric
+                </p>
               </form>
             </div>
           </div>
-
-          <img
-            src={signup_photo}
-            className="xl:flex  w-2xl rounded-lg hidden"
-          />
+          {/* page displayed img */}
+          <div className="xl:flex  w-2xl rounded-lg hidden">
+            <SwiperHook/>
+          </div>
         </div>
       </div>
     </div>

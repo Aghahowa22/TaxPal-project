@@ -1,13 +1,14 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from "react-router-dom";
-import { Landmark } from "lucide-react";
-import login_photo from "../assets/team-consulting.jpg";
+import { Landmark,Mail ,LockKeyhole,Eye,EyeOff} from "lucide-react";
 import { useAuth } from '../context/AuthContext';
+import SwiperHook from '../component/SwiperHook';
 
 const Login = () => {
   // email and password states
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [showPassword, setShowPassword] = useState(false);
   // error and loading states
   const [error, setError] = useState();
   const [loading, setLoading] = useState();
@@ -15,6 +16,10 @@ const Login = () => {
   const [check, setCheck] = useState(false);
   const handleCheckBoxChange = (e) => {
     setCheck(e.target.checked);
+  }
+  // visible password function
+  const visiblePassword = () => {
+    setShowPassword(!showPassword)
   }
 
   // imported states from Authcontext
@@ -27,7 +32,7 @@ const Login = () => {
     setError('')
 
     if(!email || !password){
-      return setError("please fill all fields");
+      return setError("Please fill all fields");
     }
 
 
@@ -51,7 +56,9 @@ const Login = () => {
       <div className=" container mx-auto px-4 py-20">
         <div className=" flex justify-center items-center gap-20">
           {/* login imag */}
-          <img src={login_photo} className="xl:flex  w-2xl rounded-lg hidden" />
+          <div className="xl:flex  w-2xl rounded-lg hidden">
+            <SwiperHook />
+          </div>
           {/* form logo */}
           <div className="flex flex-col items-center border border-gray-300 rounded-xl p-5">
             <div className="flex justify-center items-center text-2xl py-3 ">
@@ -90,14 +97,18 @@ const Login = () => {
                   >
                     Email
                   </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                    placeholder="you@example"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
+
+                  <div className="flex items-center relative">
+                    <Mail className="h-5 w-4 text-gray-500 absolute left-2 " />
+                    <input
+                      id="email"
+                      type="email"
+                      className="w-full px-7 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute "
+                      placeholder="you@example"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
 
                   <div className="py-5">
                     <label
@@ -106,14 +117,27 @@ const Login = () => {
                     >
                       Password
                     </label>
-                    <input
-                      id="password"
-                      type="password"
-                      className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                      placeholder="********"
-                      value={password}
-                      onChange={(e) => setPassword(e.target.value)}
-                    />
+                    <div className="flex items-center relative">
+                      <LockKeyhole className="h-5 w-4 absolute left-2 text-gray-500" />
+                      <input
+                        id="password"
+                        type={showPassword ? "text" : "password"}
+                        className="w-full px-7 relative items-center py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute placeholder:top-3.5 "
+                        placeholder="********"
+                        value={password}
+                        onChange={(e) => setPassword(e.target.value)}
+                      />
+                      <div
+                        onClick={visiblePassword}
+                        className="absolute bottom-[28%] left-[92%] text-gray-500  cursor-pointer"
+                      >
+                        {showPassword ? (
+                          <Eye className=" h-5 w-4 " />
+                        ) : (
+                          <EyeOff className=" h-5 w-4 " />
+                        )}
+                      </div>
+                    </div>
                   </div>
                 </div>
                 {/* check input */}
@@ -130,8 +154,11 @@ const Login = () => {
                     </label>
                   </div>
                   {/* forgot password */}
-                  <div >
-                    <Link to="/forgotpassword" className="text-sm font-medium text-blue-700 cursor-pointer hover:opacity-70">
+                  <div>
+                    <Link
+                      to="/forgotpassword"
+                      className="text-sm font-medium text-blue-700 cursor-pointer hover:opacity-70"
+                    >
                       forgot password?
                     </Link>
                   </div>

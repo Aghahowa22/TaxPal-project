@@ -1,8 +1,8 @@
 import React, { useState } from 'react'
 import { Link, useNavigate } from "react-router-dom";
-import { Landmark } from "lucide-react";
-import forgot_password_photo from "../assets/forgot-password.jpg";
+import { Landmark,Mail } from "lucide-react";
 import { useAuth } from '../context/AuthContext';
+import SwiperHook from '../component/SwiperHook';
 
 
 const ForgotPassword = () => {
@@ -12,7 +12,7 @@ const ForgotPassword = () => {
     const [success, setSuccess] = useState('');
     const [loading, setLoading]= useState(false);
 
-    const {passwordReset} = useAuth();
+    const {passwordReset, currentUser} = useAuth();
 
     const handleSubmit = async (e) => {
       e.preventDefault();
@@ -20,16 +20,17 @@ const ForgotPassword = () => {
 
       if (!email ) {
         return setError("Enter your email");
+
       }
 
       try {
         setSuccess("")
         setLoading(true);
-        await passwordReset(email)
+        await passwordReset(email);
         setSuccess("Link sent successfully!");
-       
-        setTimeout(() => setSuccess(), 4000);
 
+        setTimeout(() => setSuccess(), 4000);
+        
       }catch (err) {
         setError("Failed to reset password " + err.message);
         setTimeout(() => setError(), 4000)
@@ -46,10 +47,9 @@ const ForgotPassword = () => {
       <div className=" container mx-auto px-4 py-20">
         <div className=" flex justify-center items-center gap-20">
           {/* login imag */}
-          <img
-            src={forgot_password_photo}
-            className="xl:flex  w-2xl rounded-lg hidden"
-          />
+          <div className="xl:flex  w-2xl rounded-lg hidden">
+            <SwiperHook />
+          </div>
           {/* form logo */}
           <div className="flex flex-col items-center border border-gray-300 rounded-xl p-5">
             <div className="flex justify-center items-center text-2xl py-3 ">
@@ -96,14 +96,17 @@ const ForgotPassword = () => {
                   >
                     Email
                   </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                    placeholder="you@example"
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                  />
+                  <div className="flex items-center relative">
+                    <Mail className="h-5 w-4 text-gray-500 absolute left-2" />
+                    <input
+                      id="email"
+                      type="email"
+                      className="w-full px-7 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute "
+                      placeholder="you@example"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </div>
                 </div>
 
                 {/* login button */}
@@ -117,7 +120,9 @@ const ForgotPassword = () => {
                 >
                   {loading ? "Please wait..." : "Reset Password"}
                 </button>
-                <p className='flex justify-center text-sm py-2 text-slate-500'>Check your email for reset link or spam folder</p>
+                <p className="flex justify-center text-sm py-2 text-slate-500">
+                  Check your email for reset link or spam folder
+                </p>
               </form>
             </div>
           </div>
