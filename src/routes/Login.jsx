@@ -70,7 +70,7 @@ const Login = () => {
             </div>
             {/* form header */}
             <div>
-              <h4 className="text-center text-lg font-bold">
+              <h4 className="text-center text-lg ">
                 Welcome back user!
               </h4>
               <p className="text-center py-5">
@@ -103,7 +103,7 @@ const Login = () => {
                     <input
                       id="email"
                       type="email"
-                      className="w-full px-7 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute "
+                      className="w-full px-7 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
                       placeholder="you@example"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}

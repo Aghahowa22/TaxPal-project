@@ -42,13 +42,12 @@ const SwiperHook = () => {
           className="mySwiper"
           modules={[Navigation, Pagination, Autoplay]}
           navigation={true}
-          pagination={true}
+          pagination={{ clickable: true }}
           loop={true}
           autoplay={{
             delay: 3000,
-            disableOnInteraction:false,
+            disableOnInteraction: false,
           }}
-          
         >
           {images.map((item) => {
             return (

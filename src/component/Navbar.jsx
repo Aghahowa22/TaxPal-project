@@ -28,7 +28,7 @@ const Navbar = () => {
 
 
   const content = <>
-    <div className='md:hidden block absolute top-23 w-full left-0 right-0 bg-blue-600 transition rounded-2xl'>
+    <div className='z-50 md:hidden block absolute top-23 w-full left-0 right-0 bg-blue-600 transition rounded-2xl'>
          
       <ul className='text-center text-xl p-20 '>
         <Link to="/about" > <li className='my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900'>About</li></Link> 

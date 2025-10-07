@@ -61,7 +61,7 @@ const ForgotPassword = () => {
             </div>
             {/* form header */}
             <div>
-              <h4 className="text-center text-lg font-bold">
+              <h4 className="text-center text-lg ">
                 Enter your account email to reset password
               </h4>
               <p className="text-center py-5">

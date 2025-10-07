@@ -74,7 +74,7 @@ const Signup = () => {
             </div>
             {/* form header */}
             <div>
-              <h4 className="text-center text-lg font-bold">
+              <h4 className="text-center text-lg ">
                 Get started for free
               </h4>
               <p className="text-center py-3">
