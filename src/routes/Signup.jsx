@@ -49,7 +49,7 @@ const Signup = () => {
     try{
       setLoading(true);
       await signup(email,password);
-      navigate('/dashboard')
+      navigate('/payecalculator')
     }catch(err){
       setError("Failed to create an account " + (err.message))
     }finally{

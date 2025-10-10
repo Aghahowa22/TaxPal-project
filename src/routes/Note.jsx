@@ -1,0 +1,120 @@
+import NoteCard from "../component/NoteCard";
+import NoteForm from "../component/NoteForm";
+import React, { useState, useEffect } from "react";
+import { db } from "../../firebaseconfig";
+import { useAuth } from "../context/AuthContext";
+import { Link } from "react-router-dom";
+import { StickyNote, FileWarning } from "lucide-react";
+import {
+  
+  collection,
+  onSnapshot,
+  query,
+  where,
+} from "firebase/firestore";
+
+function Note() {
+  const [notes, setNotes] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // imported states from Auth context
+  const { currentUser,toggle } = useAuth();
+
+  useEffect(() => {
+    setLoading(true);
+
+    const notesQuery = query(
+      collection(db, "notes"),
+      where("userId", "==", currentUser.uid)
+    );
+
+    const unsubscribe = onSnapshot(notesQuery, (querySnapshot) => {
+      const notesData = querySnapshot.docs.map((doc) => ({
+        id: doc.id,
+        ...doc.data(),
+      }));
+
+      notesData.sort((a, b) => {
+        const timeA = a.createdAt?.toMillis() || 0;
+        const timeB = b.createdAt?.toMillis() || 0;
+        return timeB - timeA;
+      });
+
+      setNotes(notesData);
+      setLoading(false)
+    },(err) => {
+        console.error("Error fetching notes", err)
+        setError("failed to fetch the notes")
+        setLoading(false);
+
+    }
+
+    );
+
+    return () => unsubscribe();
+  }, [currentUser.uid]);
+
+  return (
+    <>
+      <div>
+        <div className="mb-8">
+          <div className="my-4 ">
+            <Link
+              className="bg-blue-600 px-6 py-2 text-amber-50 rounded-lg hover:opacity-85"
+              to="/payecalculator"
+            >
+              PayeCalculator
+            </Link>
+          </div>
+          <h1
+            className={
+              toggle
+                ? "text-2xl font-bold text-white mb-1"
+                : "text-2xl font-bold text-gray-900 mb-1"
+            }
+          >
+            My Notes
+          </h1>
+          <p className={toggle ? "text-white" : "text-gray-600"}>
+            Create and manage your personal day to day business sales notes. and Calculate your tax yourself so no-one can cheat you, not even the government.
+          </p>
+        </div>
+
+        <NoteForm />
+
+        {error && (
+          <div className="bg-red text-red-700 p-4 rounded-md mb-6 flex items-center">
+            <FileWarning className=" h-5 w-5" />
+            <span>{error}</span>
+          </div>
+        )}
+
+        {loading ? (
+          <div className="text-center py-12">
+            <div className="animate-pulse text-indigo-600">
+              Loading notes...
+            </div>
+          </div>
+        ) : notes.length > 0 ? (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {notes.map((note) => (
+              <NoteCard key={note.id} note={note} />
+            ))}
+          </div>
+        ) : (
+          <div className="text-center py-12 bg-gray-50 rounded-lg border border-gray-100">
+            <StickyNote className="h-12 w-12 text-gray-400 mx-auto mb-3" />
+            <h3 className="text-lg font-medium text-gray-900 mb-1">
+              No sales notes yet
+            </h3>
+            <p className="text-gray-600 mb-4">
+              Create your first sales note to get started
+            </p>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}
+export default Note;

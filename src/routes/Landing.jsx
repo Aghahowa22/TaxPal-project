@@ -5,11 +5,11 @@ import { Link, } from 'react-router-dom'
 
 const Landing = () => {
   return (
-    <div className="container mx-auto px-4 py-30">
+    <div className="container mx-auto px-4 py-20">
       <div className="flex flex-col items-center ">
         <div>
           <h1 className="text-4xl font-bold text-center  lg:text-7xl text-pretty text-slate-800 sm:text-5xl ">
-            Accounting <span className="text-blue-600">made simple</span>{" "}
+            Accounting <span className="text-blue-600">made simple</span>
             <br></br>for small businesses
           </h1>
         </div>

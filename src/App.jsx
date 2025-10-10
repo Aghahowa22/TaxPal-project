@@ -1,6 +1,5 @@
 import React from "react"
 import Navbar from "./component/Navbar"
-import Dashboard from "./routes/Dashboard";
 import Landing from "./routes/Landing";
 import Login from "./routes/Login";
 import Signup from "./routes/Signup";
@@ -12,6 +11,8 @@ import { Landmark } from "lucide-react";
 import { useAuth } from "./context/AuthContext";
 import ProtectedRoute from "./component/ProtectedRoute";
 import ForgotPassword from "./routes/ForgotPassword";
+import Note from "./routes/Note";
+import PayeCalculator from "./routes/PayeCalculator";
 
 
 function App() {
@@ -41,62 +42,79 @@ function App() {
         <Route
           path="/"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <Landing />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <Landing />
           }
         />
 
         <Route
           path="/about"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <About />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <About />
           }
         />
 
         <Route
           path="/features"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <Features />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <Features />
           }
         />
 
         <Route
           path="/pricing"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <Pricing />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <Pricing />
           }
         />
 
         <Route
           path="/login"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <Login />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <Login />
           }
         />
 
         <Route
           path="/signup"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <Signup />
+            currentUser ? <Navigate to="/payecalculator" replace /> : <Signup />
           }
         />
 
         <Route
           path="/forgotpassword"
           element={
-            currentUser ? <Navigate to="/dashboard" replace /> : <ForgotPassword/>
+            currentUser ? (
+              <Navigate to="/payecalculator" replace />
+            ) : (
+              <ForgotPassword />
+            )
           }
         />
-       {/* protected route on the dashboard route */}
+        {/* protected route on the dashboard route */}
         <Route
-          path="/dashboard"
+          path="/payecalculator"
           element={
             <ProtectedRoute>
               <div className="container mx-auto px-4 py-8">
-                <Dashboard />
+                <PayeCalculator />
               </div>
             </ProtectedRoute>
           }
         />
+        {/* protected routes on Notes */}
+
+        <Route
+          path="/note"
+          element={
+            <ProtectedRoute>
+              <div className="container mx-auto px-4 py-8">
+                <Note />
+              </div>
+            </ProtectedRoute>
+          }
+        />
+
       </Routes>
     </>
   );

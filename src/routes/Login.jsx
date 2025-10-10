@@ -39,7 +39,7 @@ const Login = () => {
     try{
       setLoading(true);
        await login(email,password)
-      navigate('/dashboard')
+      navigate('/payecalculator')
     }catch(err){
       setError("failed to log in " + (err.message))
     }finally{

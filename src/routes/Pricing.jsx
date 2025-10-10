@@ -27,7 +27,7 @@ const Pricing = () => {
                 <div className="">
                   <Link
                     to="/signup"
-                    className="w-full flex justify-center border rounded-full p-2 hover:opacity-70 "
+                    className="w-full flex justify-center  border rounded-full p-2 hover:opacity-70 "
                   >
                     Get started
                   </Link>
