@@ -68,7 +68,7 @@ function NoteForm() {
               : "text-xl font-semibold text-gray-800"
           }
         >
-          Add a new note of your sales today
+          Add notes of your sales today
         </h2>
       </div>
 
@@ -99,7 +99,7 @@ function NoteForm() {
             id="title"
             type="text"
             value={title}
-            placeholder="Note Title"
+            placeholder="Sales Title"
             className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setTitle(e.target.value)}
           />
@@ -120,7 +120,7 @@ function NoteForm() {
             id="content"
             type="text"
             value={content}
-            placeholder="Write your note here"
+            placeholder="Write your sales description here"
             className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
             rows={4}
             onChange={(e) => setContent(e.target.value)}

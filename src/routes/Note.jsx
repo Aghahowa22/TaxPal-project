@@ -70,13 +70,13 @@ function Note() {
           <h1
             className={
               toggle
-                ? "text-2xl font-bold text-white mb-1"
-                : "text-2xl font-bold text-gray-900 mb-1"
+                ? "text-2xl font-bold text-white mb-1 text-center py-4"
+                : "text-2xl font-bold text-gray-900 mb-1 text-center py-4"
             }
           >
-            My Notes
+            Sales Notes
           </h1>
-          <p className={toggle ? "text-white" : "text-gray-600"}>
+          <p className={toggle ? "text-white text-center" : "text-gray-600 text-center"}>
             Create and manage your personal day to day business sales notes. and Calculate your tax yourself so no-one can cheat you, not even the government.
           </p>
         </div>
