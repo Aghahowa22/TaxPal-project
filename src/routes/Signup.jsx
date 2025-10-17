@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { CaseUpper, Landmark, Eye, EyeOff } from "lucide-react";
 import { useAuth } from "../context/AuthContext";
 import SwiperHook from "../component/SwiperHook";
+import Footer from "../component/Footer";
 
 const Signup = () => {
   // name input states
@@ -74,9 +75,7 @@ const Signup = () => {
             </div>
             {/* form header */}
             <div>
-              <h4 className="text-center text-lg ">
-                Get started for free
-              </h4>
+              <h4 className="text-center text-lg ">Get started for free</h4>
               <p className="text-center py-3">
                 Already registered?
                 <Link to="/login" className="text-blue-600 px-2">
@@ -230,9 +229,12 @@ const Signup = () => {
           </div>
           {/* page displayed img */}
           <div className="xl:flex  w-2xl rounded-lg hidden">
-            <SwiperHook/>
+            <SwiperHook />
           </div>
         </div>
+      </div>
+      <div>
+        <Footer />
       </div>
     </div>
   );

@@ -40,7 +40,7 @@ const PayeCalculator = () => {
   const handleSubmit = () => {
     setError("");
 
-    if (!grossInput) {
+    if (!grossInput.trim()) {
       setError("Please Enter your Annual Gross Income");
     }
     if (parseFloat(grossInput) <= 800000) {

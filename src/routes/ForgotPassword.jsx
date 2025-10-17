@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { Landmark,Mail } from "lucide-react";
 import { useAuth } from '../context/AuthContext';
 import SwiperHook from '../component/SwiperHook';
+import Footer from '../component/Footer';
 
 
 const ForgotPassword = () => {
@@ -127,6 +128,9 @@ const ForgotPassword = () => {
             </div>
           </div>
         </div>
+      </div>
+      <div>
+        <Footer />
       </div>
     </div>
   );

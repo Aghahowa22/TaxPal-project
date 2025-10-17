@@ -7,6 +7,9 @@ import { PenLine } from "lucide-react";
 function NoteForm() {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
+  const [quantity, setQuantity] = useState("");
+  const [pricePerComodity, setPricePerComodity] = useState("");
+  const [totalAmount, setTotalAmount] = useState("");
 
 
   const [loading, setLoading] = useState(false);
@@ -32,6 +35,9 @@ function NoteForm() {
         setLoading(true);
         await addDoc(collection(db, "notes"),{
             title:title.trim(),
+            quantity:quantity.trim(),
+            pricePerComodity:pricePerComodity.trim(),
+            totalAmount:totalAmount.trim(),
             content:content.trim(),
             userId: currentUser.uid,
             createAt: serverTimestamp()
@@ -39,6 +45,9 @@ function NoteForm() {
         });
 
         setTitle("");
+        setQuantity("");
+        setPricePerComodity("");
+        setTotalAmount("");
         setContent("");
         setSuccess(true);
 
@@ -102,6 +111,69 @@ function NoteForm() {
             placeholder="Sales Title"
             className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
             onChange={(e) => setTitle(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="quantity"
+            className={
+              toggle
+                ? "block text-sm font-medium text-white mb-1"
+                : "block text-sm font-medium text-gray-700 mb-1"
+            }
+          >
+            Quantity
+          </label>
+          <input
+            id="quantity"
+            type="number"
+            value={quantity}
+            placeholder="Quantity"
+            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            onChange={(e) => setQuantity(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="pricepercomodity"
+            className={
+              toggle
+                ? "block text-sm font-medium text-white mb-1"
+                : "block text-sm font-medium text-gray-700 mb-1"
+            }
+          >
+            Price Per Comodity (₦)
+          </label>
+          <input
+            id="pricepercomodity"
+            type="number"
+            value={pricePerComodity}
+            placeholder="Price Per Comodity"
+            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            onChange={(e) => setPricePerComodity(e.target.value)}
+          />
+        </div>
+
+        <div className="mb-4">
+          <label
+            htmlFor="totalamount"
+            className={
+              toggle
+                ? "block text-sm font-medium text-white mb-1"
+                : "block text-sm font-medium text-gray-700 mb-1"
+            }
+          >
+            Total Amount (₦)
+          </label>
+          <input
+            id="totalamount"
+            type="number"
+            value={totalAmount}
+            placeholder="Total Amount"
+            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            onChange={(e) => setTotalAmount(e.target.value)}
           />
         </div>
 

@@ -1,11 +1,13 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
 import { CircleCheckBig } from 'lucide-react';
+import Footer from '../component/Footer';
+import MidHero from '../component/MidHero';
 
 const Pricing = () => {
   return (
     <div>
-      <div className=" py-5">
+      <div className="">
         <div>
           <div className="w-full bg-[#151e3d] ">
             <div className="flex flex-col items-center">
@@ -19,7 +21,10 @@ const Pricing = () => {
             </div>
             <div className="lg:flex justify-center md:grid  gap-10 py-10 text-amber-50">
               <div className="lg:max-w-[350px]  px-5">
-                <h2 className="py-2 text-4xl">9$</h2>
+                <div className="flex items-center">
+                  <h2 className="py-2 text-6xl">9$</h2>
+                  <p className="text-center px-3">USD Per Month.</p>
+                </div>
                 <h4 className="text-2xl py-2">Starter</h4>
                 <p className="py-3">
                   Good for anyone who is self-employed and just getting started.
@@ -59,7 +64,10 @@ const Pricing = () => {
 
               <div>
                 <div className=" bg-blue-600 rounded-lg p-10 text-amber-50 ">
-                  <h2 className="py-2 text-4xl">15$</h2>
+                  <div className="flex items-center">
+                    <h2 className="py-2 text-6xl">15$</h2>
+                    <p className="px-3">USD Per Month.</p>
+                  </div>
                   <h4 className="text-2xl py-2">Small business</h4>
                   <p className="py-3">
                     Perfect for small/medium sized business.
@@ -108,7 +116,10 @@ const Pricing = () => {
 
               <div>
                 <div className="px-5">
-                  <h2 className="py-2 text-4xl">39$</h2>
+                  <div className="flex items-center">
+                    <h2 className="py-2 text-6xl">39$</h2>
+                    <p className="px-3">USD Per Month.</p>
+                  </div>
                   <h4 className="text-2xl py-2">Enterprise</h4>
                   <p className="py-3">
                     For even the biggest enterprise companies.
@@ -149,6 +160,12 @@ const Pricing = () => {
             </div>
           </div>
         </div>
+      </div>
+      <div>
+        <MidHero />
+      </div>
+      <div>
+        <Footer />
       </div>
     </div>
   );

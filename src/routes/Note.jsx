@@ -77,7 +77,7 @@ function Note() {
             Sales Notes
           </h1>
           <p className={toggle ? "text-white text-center" : "text-gray-600 text-center"}>
-            Create and manage your personal day to day business sales notes. and Calculate your tax yourself so no-one can cheat you, not even the government.
+            Create and manage your personal day to day business sales notes. and Calculate your personal tax income yourself so no-one can cheat you, not even the government.
           </p>
         </div>
 
@@ -93,7 +93,7 @@ function Note() {
         {loading ? (
           <div className="text-center py-12">
             <div className="animate-pulse text-indigo-600">
-              Loading notes...
+              Loading sales notes...
             </div>
           </div>
         ) : notes.length > 0 ? (

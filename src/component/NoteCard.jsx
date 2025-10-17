@@ -38,21 +38,22 @@ function NoteCard({ note }) {
     }
   };
 
-  const updateNote = async () => {
-    const notesDoc = doc(db, "notes", note.id);
-    await updateDoc(notesDoc, { title: note.title, content: note.content });
-  };
+  // const updateNote = async () => {
+  //   const notesDoc = doc(db, "notes", note.id);
+  //   await updateDoc(notesDoc, { title: note.title, content: note.content });
+  // };
 
   return (
     <div className="bg-white rounded-lg shadow-sm border border-gray-100 overflow-hidden hover:shadow-md transition-shadow duration-200">
       <div className="p-4">
         <div className="flex justify-between items-start mb-2">
           <h3 className="text-lg font-medium text-gray-900 line-clamp-1">
-            {note.title}
+            Title: {note.title}
           </h3>
+
           <div className="flex flex-row gap-6">
             <button
-              onClick={updateNote}
+              // onClick={updateNote}
               className="text-gray-400 hover:text-green-700 transition-colors"
             >
               <PenLine />
@@ -70,8 +71,20 @@ function NoteCard({ note }) {
             </button>
           </div>
         </div>
+        <div>
+          <p className="text-md font-medium text-gray-900 line-clamp-1">
+            Quantity: {note.quantity}
+          </p>
+          <p className="text-md font-medium text-gray-900 line-clamp-1">
+            Price Per Comodity (₦): {note.pricePerComodity}
+          </p>
+          <p className="text-md font-medium text-gray-900 line-clamp-1">
+            Total Amount (₦): {note.totalAmount}
+          </p>
+        </div>
 
         <div>
+          Sales Description:{" "}
           {note.content || (
             <p className="">No content or description for the title</p>
           )}
