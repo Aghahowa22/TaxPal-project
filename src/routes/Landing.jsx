@@ -190,7 +190,7 @@ const Landing = () => {
         </div>
 
         <section>
-          <div className="container py-24">
+          <div className="container py-10">
             <div className="relative px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
               <div className="relative mx-auto max-w-7xl">
                 <div className="mx-auto grid max-w-lg gap-5 lg:max-w-none lg:grid-cols-3">
