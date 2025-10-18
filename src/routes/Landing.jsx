@@ -189,7 +189,7 @@ const Landing = () => {
           </div>
         </div>
         <h1 className="text-1xl py-10 font-bold text-center  lg:text-4xl text-pretty text-slate-800 sm:text-2xl ">
-          Our Partners :
+          Our Partners 
         </h1>
 
         <section>
