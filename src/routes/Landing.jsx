@@ -188,9 +188,12 @@ const Landing = () => {
             </svg>
           </div>
         </div>
+        <h1 className="text-1xl py-10 font-bold text-center  lg:text-4xl text-pretty text-slate-800 sm:text-2xl ">
+          Our Partners :
+        </h1>
 
         <section>
-          <div className="container py-10">
+          <div className="container ">
             <div className="relative px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
               <div className="relative mx-auto max-w-7xl">
                 <div className="mx-auto grid max-w-lg gap-5 lg:max-w-none lg:grid-cols-3">
