@@ -1,10 +1,8 @@
 import React, { useState } from "react";
-import aboutPhoto1 from '../assets/theNigeriaTaxReforms.avif'
+import aboutPhoto1 from "../assets/theNigeriaTaxReforms.avif";
 import Footer from "../component/Footer";
 
 const About = () => {
- 
-
   return (
     <div>
       <div className="container mx-auto px-4 py-5">
@@ -86,47 +84,109 @@ const About = () => {
             </li>
             <p>The new annual income tax rates are as follows:</p>
           </div>
-          <div className="py-4 ">
-            <table className="">
-              <caption>The New Tax Table from January 2026</caption>
-              <thead className="">
-                <tr className="">
-                  <th className="">Annunal Income Bracket (₦)</th>
-                  <th>Tax rate (%)</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>800,000</td>
-                  <td>@0%</td>
-                </tr>
-                <tr>
-                  <td>2,200,000</td>
-                  <td>@15%</td>
-                </tr>
-                <tr>
-                  <td>9,000,000</td>
-                  <td>@18%</td>
-                </tr>
-                <tr>
-                  <td>13,000,000</td>
-                  <td>@21%</td>
-                </tr>
-                <tr>
-                  <td>25,000,000</td>
-                  <td>@23%</td>
-                </tr>
-                <tr>
-                  <td>Above 50,000,000</td>
-                  <td>@25%</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td colspan="3">Data from Fall 2025 semester.</td>
-                </tr>
-              </tfoot>
-            </table>
+         
+
+          <div className="table1 py-5">
+            <div class="flex flex-col">
+              <div class="overflow-x-auto sm:mx-0.5 lg:mx-0.5">
+                <div class="py-2 inline-block min-w-full sm:px-6 lg:px-8">
+                  <div class="overflow-hidden">
+                    <table class="min-w-full">
+                      <thead class="bg-white border-b">
+                        <tr>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            #
+                          </th>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            Annual Income Bracket (₦)
+                          </th>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            Tax Rate (%)
+                          </th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="bg-gray-100 border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            1
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            800,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @ 0%
+                          </td>
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            2
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            2,200,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @ 15%
+                          </td>
+                        </tr>
+                        <tr class="bg-gray-100 border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            3
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            9,000,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @18%
+                          </td>
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            4
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            13,000,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @ 21%
+                          </td>
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            5
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            25,000,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @ 23%
+                          </td>
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            6
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            Above 50,000,000
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            @ 25%
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <div>
@@ -159,42 +219,96 @@ const About = () => {
           <h1 className="text-4xl text-center py-10 lg:text-4xl text-pretty text-orange-600 sm:text-4xl ">
             Implementation Timeline
           </h1>
-          <div className="table2 py-4">
-            <table>
-              <caption>Reform Areas from Janunary 2026</caption>
-              <thead>
-                <tr>
-                  <th>Reform Areas</th>
-                  <th>Effective Date</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Personal Income (PAYE)</td>
-                  <td>January 1, 2026</td>
-                </tr>
-                <tr>
-                  <td>Co Operate Tax Changes</td>
-                  <td>April 1, 2026</td>
-                </tr>
-                <tr>
-                  <td>New Revenue Servie</td>
-                  <td>July 1, 2026</td>
-                </tr>
-                <tr>
-                  <td>Digital Tax System</td>
-                  <td>October 1, 2026</td>
-                </tr>
-              </tbody>
-              <tfoot>
-                <tr>
-                  <td></td>
-                </tr>
-              </tfoot>
-            </table>
+          
+
+          <div className="table2 ">
+            <div class="flex flex-col">
+              <div class="overflow-x-auto sm:mx-0.5 lg:mx-0.5">
+                <div class="py-2 inline-block min-w-full sm:px-6 lg:px-8">
+                  <div class="overflow-hidden">
+                    <table class="min-w-full">
+                      <thead class="bg-white border-b">
+                        <tr>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            #
+                          </th>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            Reform Areas
+                          </th>
+                          <th
+                            scope="col"
+                            class="text-sm font-medium text-gray-900 px-6 py-4 text-left"
+                          >
+                            Effective Date
+                          </th>
+                          
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr class="bg-gray-100 border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            1
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            Personal Income Tax (PAYE)
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            January 1, 2026
+                          </td>
+                          
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            2
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            Co Operate Tax
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            April 1, 2026
+                          </td>
+                         
+                        </tr>
+                        <tr class="bg-gray-100 border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            3
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            New Revenue Service
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            July 1, 2026
+                          </td>
+                         
+                        </tr>
+                        <tr class="bg-white border-b">
+                          <td class="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">
+                            4
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            Digital Tax System
+                          </td>
+                          <td class="text-sm text-gray-900 font-light px-6 py-4 whitespace-nowrap">
+                            October 1, 2026
+                          </td>
+                          
+                        </tr>
+                     
+                      </tbody>
+                    </table>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
 
-          <p>
+          <p className="py-10">
             We recommend that all relevant parties become familiar with these
             new rates and the tax structure as the effective dates approach. If
             you require additional support, please contact your Mercans’

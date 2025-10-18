@@ -200,8 +200,8 @@ const PayeCalculator = () => {
             <p className="text-center py-2">
               This personal income tax calculator simulates the tax rates you'd
               be subject to under our proposed Nigeria Tax bill, as well as the
-              current tax rates as stipulated by law, allowing you to compare
-              and understand the potential impact on your income.
+              current tax rates as stipulated by law, allowing you to understand
+              the potential impact on your income.
             </p>
             <h3 className="font-bold py-2 text-center">
               Note: Your actual tax payable may be less subject to tax
@@ -249,12 +249,14 @@ const PayeCalculator = () => {
                 </p>
 
                 <p className="text-md">
-                  Note: You are not taxbale if your Gross is less than and equals 800,000 annually
-                  and your first 800,000 after deductions is not taxable.
+                  Note: You are not taxbale if your Gross is less than and
+                  equals 800,000 annually and your first 800,000 after
+                  deductions is not taxable.
                 </p>
 
                 <p className="text-md text-red-700">
-                  Note: Negative values or numbers are false or artificial and should not be considered.
+                  Note: Negative values or numbers are false or artificial and
+                  should not be considered.
                 </p>
                 <div>
                   <label htmlFor="nhf"></label>
@@ -301,7 +303,7 @@ const PayeCalculator = () => {
                       setPensionInput(e.target.value);
                     }}
                   />
-                  
+
                   <label htmlFor="interest"></label>
                   <p className="font-extrabold py-2">
                     Interest on Loan for Owner Occupied House (₦):
@@ -317,7 +319,6 @@ const PayeCalculator = () => {
                     }}
                   />
 
-                  
                   <label htmlFor="insurance"></label>
                   <p className="font-extrabold py-2">
                     Life Insurance Premium (You & Spouse) (₦):
@@ -332,7 +333,6 @@ const PayeCalculator = () => {
                       setLifeInsuranceInput(e.target.value);
                     }}
                   />
-                  
 
                   <label htmlFor="rent"></label>
                   <p className="font-extrabold py-2">Annual Rent (₦):</p>
@@ -346,7 +346,6 @@ const PayeCalculator = () => {
                       setRent(e.target.value);
                     }}
                   />
-                  
 
                   <label htmlFor="other"></label>
                   <p className="font-extrabold py-2">Any other (₦):</p>
