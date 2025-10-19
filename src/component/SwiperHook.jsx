@@ -44,8 +44,6 @@ const SwiperHook = () => {
           navigation={true}
           pagination={{ clickable: true }}
           loop={true}
-          lazyPreloadPrevNext={1}
-          lazyPreloaderClass="swiper-lazy-preloader"
           autoplay={{
             delay: 3000,
             disableOnInteraction: false,
@@ -54,7 +52,7 @@ const SwiperHook = () => {
           {images.map((item) => {
             return (
               <SwiperSlide key={item.id}>
-                <img loading="lazy" className="rounded-lg" src={item.url} alt="" />
+                <img  className="rounded-lg" src={item.url} alt="" />
               </SwiperSlide>
             );
           })}
