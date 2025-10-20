@@ -51,7 +51,7 @@ const SwiperHook = () => {
         >
           {images.map((item) => {
             return (
-              <SwiperSlide key={item.url}>
+              <SwiperSlide key={item.id}>
                 <img  className="rounded-lg" src={item.url} alt={item.name} />
               </SwiperSlide>
             );
