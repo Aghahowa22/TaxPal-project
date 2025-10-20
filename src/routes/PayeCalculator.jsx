@@ -224,12 +224,12 @@ const PayeCalculator = () => {
                 <div className="w-full h-1  bg-blue-600 my-2"></div>
                 <div>
                   <label htmlFor="grossAnnualIncome"></label>
-                  <p className="font-extrabold "> Gross Annual Income (₦):</p>
+                  <p className="font-extrabold "> Annual Gross Income (₦):</p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="grossAnnualIncome"
-                    placeholder="Annual Gross Income"
+                    placeholder="Enter Annual Gross Income"
                     value={grossInput}
                     onChange={(e) => {
                       setGrossInput(e.target.value);
@@ -264,7 +264,7 @@ const PayeCalculator = () => {
                     NHF Contribution (Annual) (₦):
                   </p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="nhf"
                     placeholder="0"
@@ -279,7 +279,7 @@ const PayeCalculator = () => {
                     NHIS Contribution (Annual) (₦):
                   </p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="nhis"
                     placeholder="0"
@@ -294,7 +294,7 @@ const PayeCalculator = () => {
                     Pension Contribution (Annual) (₦):
                   </p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
                     type="number"
                     id="pension"
                     placeholder="0"
@@ -309,7 +309,7 @@ const PayeCalculator = () => {
                     Interest on Loan for Owner Occupied House (₦):
                   </p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="interest"
                     placeholder="0"
@@ -324,7 +324,7 @@ const PayeCalculator = () => {
                     Life Insurance Premium (You & Spouse) (₦):
                   </p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="insurance"
                     placeholder="0"
@@ -337,7 +337,7 @@ const PayeCalculator = () => {
                   <label htmlFor="rent"></label>
                   <p className="font-extrabold py-2">Annual Rent (₦):</p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="rent"
                     placeholder="0"
@@ -350,7 +350,7 @@ const PayeCalculator = () => {
                   <label htmlFor="other"></label>
                   <p className="font-extrabold py-2">Any other (₦):</p>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
+                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
                     type="number"
                     id="other"
                     placeholder="0"
