@@ -45,7 +45,7 @@ const SwiperHook = () => {
           pagination={{ clickable: true }}
           loop={true}
           autoplay={{
-            delay: 3000,
+            delay: 3500,
             disableOnInteraction: false,
           }}
         >
