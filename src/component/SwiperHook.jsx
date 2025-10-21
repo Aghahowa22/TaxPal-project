@@ -10,29 +10,29 @@ const SwiperHook = () => {
     {
       id: 4,
       name: "swiperImage4",
-      url: "/src/assets/tax.jpg",
+      url: "/tax.jpg",
     },
     {
       id: 1,
       name: "swiperImage1",
-      url: "/src/assets/close-meeting.jpg",
+      url: "/close-meeting.jpg",
     },
 
     {
       id: 3,
       name: "swiperImage3",
-      url: "/src/assets/team-consulting.jpg",
+      url: "/team-consulting.jpg",
     },
 
     {
       id: 5,
       name: "swiperImage5",
-      url: "/src/assets/team-meeting.jpg",
+      url: "/team-meeting.jpg",
     },
     {
       id: 2,
       name: "swiperImage2",
-      url: "/src/assets/forgot-password.jpg",
+      url: "/forgot-password.jpg",
     },
   ];
   return (
