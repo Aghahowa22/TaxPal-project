@@ -12,7 +12,7 @@ const Navbar = () => {
   const handleLogout = async () => {
     try{
       await logout();
-      navigate('/logout');
+      navigate('/login');
     }catch(error){
       console.error("failed to logout" , error);
     }

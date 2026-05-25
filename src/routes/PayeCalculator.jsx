@@ -182,268 +182,257 @@ const PayeCalculator = () => {
   };
 
   return (
-    <div>
-      <div className=" ">
-        <Link
-          className="bg-blue-600 px-6 py-2 text-amber-50 rounded-lg hover:opacity-85"
-          to="/note"
-        >
-          Sales Notes
-        </Link>
-      </div>
-      <div>
-        <div className="py-10">
-          <div>
-            <h1 className="text-4xl font-medium text-center">
-              Personal Income Tax Calculator
-            </h1>
-            <p className="text-center py-2">
-              This personal income tax calculator simulates the tax rates you'd
-              be subject to under our proposed Nigeria Tax bill, as well as the
-              current tax rates as stipulated by law, allowing you to understand
-              the potential impact on your income.
-            </p>
-            <h3 className="font-bold py-2 text-center">
-              Note: Your actual tax payable may be less subject to tax
-              deductible contributions such as pension and National Housing
-              Fund.
-            </h3>
+    <div className="bg-slate-50 min-h-screen py-10">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 rounded-[2rem] bg-gradient-to-r from-slate-950 via-slate-900 to-slate-800 p-10 text-white shadow-2xl shadow-slate-900/30">
+          <div className="flex flex-col gap-8 lg:flex-row lg:items-center lg:justify-between">
+            <div className="max-w-3xl">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-400">
+                PAYE tax calculator
+              </p>
+              <h1 className="mt-4 text-4xl font-semibold tracking-tight sm:text-5xl">
+                Personal Income Tax Calculator
+              </h1>
+              <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
+                Calculate your PAYE liability in seconds using the current Nigerian tax rules.
+                Add deductions such as pension, NHF, NHIS, rent, insurance, and other contributions to get a clearer picture of your taxable income.
+              </p>
+              <p className="mt-6 rounded-3xl border border-slate-700 bg-slate-950/80 px-5 py-4 text-sm leading-6 text-slate-300 shadow-inner">
+                Note: Income below ₦800,000 is not taxable. Total deductions should generally remain below 30% of gross income for compliance.
+              </p>
+            </div>
+
+            <div className="flex items-center gap-4">
+              <Link
+                to="/note"
+                className="inline-flex rounded-full bg-blue-500 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/30 transition hover:bg-blue-400"
+              >
+                View Sales Notes
+              </Link>
+            </div>
           </div>
+        </div>
 
-          <div>
-            <h1 className="text-xl font-bold text-center">
-              PAYE Tax Calculator Under The New Tax Law
-            </h1>
-            <p className="text-xl font-bold text-center py-2"></p>
-
-            <div className="flex justify-center items-center">
-              <div className=" border-blue-600 border-2 p-5 rounded-lg">
-                <p className="font-extrabold text-2xl text-center py-2">
-                  Basic information
+        <div className="grid gap-8 xl:grid-cols-[1.45fr_0.95fr]">
+          <section className="rounded-[2rem] bg-white p-8 shadow-2xl shadow-slate-200/80">
+            <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">
+                  Input details
                 </p>
-                <div className="w-full h-1  bg-blue-600 my-2"></div>
-                <div>
-                  <label htmlFor="grossAnnualIncome"></label>
-                  <p className="font-extrabold "> Annual Gross Income (₦):</p>
+                <h2 className="mt-2 text-2xl font-semibold text-slate-900">
+                  Enter your income and deductions
+                </h2>
+              </div>
+            </div>
+
+            <div className="grid gap-6">
+              <div className="rounded-3xl bg-slate-50 p-6">
+                <label className="mb-3 block text-sm font-medium text-slate-700" htmlFor="grossAnnualIncome">
+                  Annual gross income (₦)
+                </label>
+                <input
+                  id="grossAnnualIncome"
+                  type="number"
+                  placeholder="Enter annual gross income"
+                  value={grossInput}
+                  onChange={(e) => setGrossInput(e.target.value)}
+                  className="w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                />
+              </div>
+
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="nhf">
+                    NHF contribution
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
-                    id="grossAnnualIncome"
-                    placeholder="Enter Annual Gross Income"
-                    value={grossInput}
-                    onChange={(e) => {
-                      setGrossInput(e.target.value);
-                    }}
-                  />
-                </div>
-
-                <p className="font-extrabold py-2">
-                  Additional Deductions (Optional)
-                </p>
-                <div className="w-full h-1  bg-blue-600 my-2"></div>
-
-                <p className="text-md py-1">
-                  Note: Your total deductions must not be more than 30 percent
-                  of your Gross income and you must show proof with documents
-                  that you have been deducted.
-                </p>
-
-                <p className="text-md">
-                  Note: You are not taxbale if your Gross is less than and
-                  equals 800,000 annually and your first 800,000 after
-                  deductions is not taxable.
-                </p>
-
-                <p className="text-md text-red-700">
-                  Note: Negative values or numbers are false or artificial and
-                  should not be considered.
-                </p>
-                <div>
-                  <label htmlFor="nhf"></label>
-                  <p className="font-extrabold py-2">
-                    NHF Contribution (Annual) (₦):
-                  </p>
-                  <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
                     id="nhf"
+                    type="number"
                     placeholder="0"
                     value={nhfInput}
-                    onChange={(e) => {
-                      setNhfInput(e.target.value);
-                    }}
+                    onChange={(e) => setNhfInput(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
 
-                  <label htmlFor="nhis"></label>
-                  <p className="font-extrabold py-2">
-                    NHIS Contribution (Annual) (₦):
-                  </p>
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="nhis">
+                    NHIS contribution
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
                     id="nhis"
+                    type="number"
                     placeholder="0"
                     value={nhisInput}
-                    onChange={(e) => {
-                      setNhisInput(e.target.value);
-                    }}
+                    onChange={(e) => setNhisInput(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
+              </div>
 
-                  <label htmlFor="pension"></label>
-                  <p className="font-extrabold py-2">
-                    Pension Contribution (Annual) (₦):
-                  </p>
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="pension">
+                    Pension contribution
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600"
-                    type="number"
                     id="pension"
+                    type="number"
                     placeholder="0"
                     value={pensionInput}
-                    onChange={(e) => {
-                      setPensionInput(e.target.value);
-                    }}
+                    onChange={(e) => setPensionInput(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
 
-                  <label htmlFor="interest"></label>
-                  <p className="font-extrabold py-2">
-                    Interest on Loan for Owner Occupied House (₦):
-                  </p>
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="interest">
+                    Loan interest
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
                     id="interest"
+                    type="number"
                     placeholder="0"
                     value={loanInterestInput}
-                    onChange={(e) => {
-                      setLoanInterestInput(e.target.value);
-                    }}
+                    onChange={(e) => setLoanInterestInput(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
+              </div>
 
-                  <label htmlFor="insurance"></label>
-                  <p className="font-extrabold py-2">
-                    Life Insurance Premium (You & Spouse) (₦):
-                  </p>
+              <div className="grid gap-6 md:grid-cols-2">
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="insurance">
+                    Life insurance
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
                     id="insurance"
+                    type="number"
                     placeholder="0"
                     value={lifeInsuranceInput}
-                    onChange={(e) => {
-                      setLifeInsuranceInput(e.target.value);
-                    }}
+                    onChange={(e) => setLifeInsuranceInput(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
 
-                  <label htmlFor="rent"></label>
-                  <p className="font-extrabold py-2">Annual Rent (₦):</p>
+                <div className="rounded-3xl bg-slate-50 p-5">
+                  <label className="block text-sm font-medium text-slate-700" htmlFor="rent">
+                    Annual rent
+                  </label>
                   <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
                     id="rent"
+                    type="number"
                     placeholder="0"
                     value={rent}
-                    onChange={(e) => {
-                      setRent(e.target.value);
-                    }}
+                    onChange={(e) => setRent(e.target.value)}
+                    className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
+                </div>
+              </div>
 
-                  <label htmlFor="other"></label>
-                  <p className="font-extrabold py-2">Any other (₦):</p>
-                  <input
-                    className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 "
-                    type="number"
-                    id="other"
-                    placeholder="0"
-                    value={other}
-                    onChange={(e) => {
-                      setOther(e.target.value);
-                    }}
-                  />
+              <div className="rounded-3xl bg-slate-50 p-5">
+                <label className="block text-sm font-medium text-slate-700" htmlFor="other">
+                  Other deductions
+                </label>
+                <input
+                  id="other"
+                  type="number"
+                  placeholder="0"
+                  value={other}
+                  onChange={(e) => setOther(e.target.value)}
+                  className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+                />
+              </div>
 
-                  <button
-                    onClick={handleSubmit}
-                    className="w-full bg-blue-600 text-white py-2
-                    rounded-md hover:bg-blue-700 transition-colors focus:outline-none
-                    focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50
-                    disabled:cursor-not-allowed mt-4 cursor-pointer"
-                  >
-                    Calculate Personal Income Tax
-                  </button>
+              <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
+                <p className="text-sm leading-6 text-slate-600">
+                  Total eligible deductions should be supported by valid documentation and ideally kept below 30% of your gross income.
+                </p>
+              </div>
 
-                  <div className="py-4">
-                    {error && (
-                      <div className="bg-red-50 text-red-700 p-3 rounded-md mb-4 text-sm text-center">
-                        {error}
-                      </div>
-                    )}
-                  </div>
+              <button
+                onClick={handleSubmit}
+                className="w-full rounded-3xl bg-blue-600 px-6 py-4 text-base font-semibold text-white shadow-xl shadow-blue-500/20 transition hover:bg-blue-700"
+              >
+                Calculate personal income tax
+              </button>
+
+              {error && (
+                <div className="rounded-3xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700">
+                  {error}
+                </div>
+              )}
+            </div>
+          </section>
+
+          <aside className="space-y-6">
+            <div className="rounded-[2rem] bg-slate-950 p-8 text-white shadow-2xl shadow-slate-900/20">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-400">
+                Results overview
+              </p>
+              <h2 className="mt-4 text-2xl font-semibold">Your PAYE summary</h2>
+              <div className="mt-8 grid gap-4">
+                <div className="rounded-3xl bg-slate-900 px-5 py-5">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Taxable income</p>
+                  <p className="mt-3 text-3xl font-semibold text-emerald-400">₦ {(displayTaxableIncome / 1).toFixed(3)}</p>
+                </div>
+                <div className="rounded-3xl bg-slate-900 px-5 py-5">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Annual PAYE</p>
+                  <p className="mt-3 text-3xl font-semibold text-rose-400">
+                    ₦
+                    {(
+                      firstTax / 1 ||
+                      secondTax / 1 ||
+                      thirdTax / 1 ||
+                      fourthTax / 1 ||
+                      fifthTax / 1 ||
+                      sixthTax / 1 ||
+                      seventhTax / 1 ||
+                      eightTax / 1
+                    ).toFixed(3)}
+                  </p>
+                </div>
+                <div className="rounded-3xl bg-slate-900 px-5 py-5">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Monthly PAYE</p>
+                  <p className="mt-3 text-3xl font-semibold text-rose-400">
+                    ₦
+                    {(
+                      firstTax / 12 ||
+                      secondTax / 12 ||
+                      thirdTax / 12 ||
+                      fourthTax / 12 ||
+                      fifthTax / 12 ||
+                      sixthTax / 12 ||
+                      seventhTax / 12 ||
+                      eightTax / 12
+                    ).toFixed(3)}
+                  </p>
+                </div>
+                <div className="rounded-3xl bg-slate-900 px-5 py-5">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Monthly income</p>
+                  <p className="mt-3 text-3xl font-semibold text-emerald-400">₦ {(monthlyIncome / 1).toFixed(3)}</p>
                 </div>
               </div>
             </div>
-          </div>
-          <div>
-            <div className=" mt-10 grid justify-center items-center gap-4 lg:grid-cols-4 lg:space-x-2 md:grid-cols-2 md:gap-3 grid-rows-1 py-4">
-              <div>
-                <h1 className="text-xl font-bold text-center">
-                  TAXABLE INCOME
-                </h1>
-                <p className="font-black text-center text-green-700">
-                  ₦ {(displayTaxableIncome / 1).toFixed(3)}
-                </p>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-center">
-                  PAYE TAX ANNUALLY
-                </h1>
-                <p className="text-[12px] text-center">
-                  (You owe the Government Annualy):
-                </p>
-                <p className="text-center font-bold text-red-700">
-                  ₦
-                  {(
-                    firstTax / 1 ||
-                    secondTax / 1 ||
-                    thirdTax / 1 ||
-                    fourthTax / 1 ||
-                    fifthTax / 1 ||
-                    sixthTax / 1 ||
-                    seventhTax / 1 ||
-                    eightTax / 1
-                  ).toFixed(3)}
-                </p>
-                <p></p>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-center">
-                  PAYE TAX MONTHLY
-                </h1>
-                <p className="text-[12px] text-center">
-                  (You owe the Government Monthly):
-                </p>
-                <p className="text-center font-bold text-red-700">
-                  ₦
-                  {(
-                    firstTax / 12 ||
-                    secondTax / 12 ||
-                    thirdTax / 12 ||
-                    fourthTax / 12 ||
-                    fifthTax / 12 ||
-                    sixthTax / 12 ||
-                    seventhTax / 12 ||
-                    eightTax / 12
-                  ).toFixed(3)}
-                </p>
-              </div>
-              <div>
-                <h1 className="text-xl font-bold text-center">
-                  YOUR MONTHLY INCOME
-                </h1>
-                <p className="text-center font-black text-green-700">
-                  ₦ {(monthlyIncome / 1).toFixed(3)}
-                </p>
-              </div>
+
+            <div className="rounded-[2rem] bg-white p-8 shadow-2xl shadow-slate-200/80">
+              <p className="text-sm font-semibold uppercase tracking-[0.24em] text-slate-500">
+                Quick tips
+              </p>
+              <ul className="mt-6 space-y-4 text-sm leading-7 text-slate-600">
+                <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                  Keep your deductions accurate to avoid overstating your taxable income.
+                </li>
+                <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                  The first ₦800,000 of your taxable income is not subject to PAYE.
+                </li>
+                <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
+                  If deductions exceed 30% of gross income, review them for compliance.
+                </li>
+              </ul>
             </div>
-          </div>
+          </aside>
         </div>
       </div>
     </div>

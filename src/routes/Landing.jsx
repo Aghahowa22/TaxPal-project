@@ -236,8 +236,8 @@ const Landing = () => {
                               Rob Austin
                             </a>
                           </p>
-                          <div class="flex space-x-1 text-sm text-gray-500">
-                            <time datetime="2020-03-16"> Mar 16, 2025 </time>
+                          <div className="flex space-x-1 text-sm text-gray-500">
+                            <time dateTime="2020-03-16"> Mar 16, 2025 </time>
                             <span aria-hidden="true"> · </span>
                             <span> 6 min read </span>
                           </div>
@@ -245,8 +245,8 @@ const Landing = () => {
                       </div>
                     </div>
                   </div>
-                  <div class="flex flex-col overflow-hidden rounded-lg shadow-lg">
-                    <div class="shrink-0">
+                  <div className="flex flex-col overflow-hidden rounded-lg shadow-lg">
+                    <div className="shrink-0">
                       <img
                         className=" w-full object-cover"
                         src={heroPhoto1}
@@ -284,7 +284,7 @@ const Landing = () => {
                             </a>
                           </p>
                           <div className="flex space-x-1 text-sm text-gray-500">
-                            <time datetime="2020-03-10"> Mar 10, 2025 </time>
+                            <time dateTime="2020-03-10"> Mar 10, 2025 </time>
                             <span aria-hidden="true"> · </span>
                             <span> 4 min read </span>
                           </div>
@@ -331,7 +331,7 @@ const Landing = () => {
                             </a>
                           </p>
                           <div className="flex space-x-1 text-sm text-gray-500">
-                            <time datetime="2020-02-12"> Feb 12, 2025 </time>
+                            <time dateTime="2020-02-12"> Feb 12, 2025 </time>
                             <span aria-hidden="true"> · </span>
                             <span> 11 min read </span>
                           </div>

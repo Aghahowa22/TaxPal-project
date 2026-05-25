@@ -17,6 +17,7 @@ function Note() {
   const [notes, setNotes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [editingNote, setEditingNote] = useState(null);
 
   // imported states from Auth context
   const { currentUser,toggle } = useAuth();
@@ -56,65 +57,63 @@ function Note() {
   }, [currentUser.uid]);
 
   return (
-    <>
-      <div>
-        <div className="mb-8">
-          <div className="my-4 ">
+    <div className={toggle ? "bg-slate-950 min-h-screen py-10" : "bg-slate-50 min-h-screen py-10"}>
+      <div className="mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mb-10 rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-xl backdrop-blur-sm sm:p-8">
+          <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+            <div>
+              <h1 className={toggle ? "text-3xl font-bold text-white" : "text-3xl font-bold text-slate-900"}>
+                Sales Notes
+              </h1>
+              <p className={toggle ? "mt-2 text-slate-300 max-w-2xl" : "mt-2 text-slate-600 max-w-2xl"}>
+                Manage your daily sales records with ease. Add, edit, and review each note in a clean workspace.
+              </p>
+            </div>
             <Link
-              className="bg-blue-600 px-6 py-2 text-amber-50 rounded-lg hover:opacity-85"
+              className="inline-flex items-center justify-center rounded-full bg-blue-600 px-6 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/20 transition hover:bg-blue-700"
               to="/payecalculator"
             >
-              PayeCalculator
+              Go to Paye Calculator
             </Link>
           </div>
-          <h1
-            className={
-              toggle
-                ? "text-2xl font-bold text-white mb-1 text-center py-4"
-                : "text-2xl font-bold text-gray-900 mb-1 text-center py-4"
-            }
-          >
-            Sales Notes
-          </h1>
-          <p className={toggle ? "text-white text-center" : "text-gray-600 text-center"}>
-            Create and manage your personal day to day business sales notes. and Calculate your personal tax income yourself so no-one can cheat you, not even the government.
-          </p>
         </div>
 
-        <NoteForm />
+        <div className="grid gap-8 xl:grid-cols-[420px_minmax(0,1fr)]">
+          <div>
+            <NoteForm editingNote={editingNote} onEditComplete={() => setEditingNote(null)} />
+          </div>
 
-        {error && (
-          <div className="bg-red text-red-700 p-4 rounded-md mb-6 flex items-center">
-            <FileWarning className=" h-5 w-5" />
-            <span>{error}</span>
-          </div>
-        )}
+          <div>
+            {error && (
+              <div className="rounded-3xl border border-rose-200 bg-rose-50 px-5 py-4 text-sm text-rose-700 mb-6">
+                <div className="flex items-center gap-2">
+                  <FileWarning className="h-5 w-5 text-rose-700" />
+                  <span>{error}</span>
+                </div>
+              </div>
+            )}
 
-        {loading ? (
-          <div className="text-center py-12">
-            <div className="animate-pulse text-indigo-600">
-              Loading sales notes...
-            </div>
+            {loading ? (
+              <div className="rounded-3xl border border-slate-200 bg-white p-8 text-center shadow-sm">
+                <div className="animate-pulse text-slate-500">Loading sales notes...</div>
+              </div>
+            ) : notes.length > 0 ? (
+              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+                {notes.map((note) => (
+                  <NoteCard key={note.id} note={note} onEdit={setEditingNote} />
+                ))}
+              </div>
+            ) : (
+              <div className="rounded-3xl border border-slate-200 bg-white p-10 text-center shadow-sm">
+                <StickyNote className="mx-auto h-12 w-12 text-slate-400 mb-4" />
+                <h3 className="text-xl font-semibold text-slate-900 mb-2">No sales notes yet</h3>
+                <p className="text-slate-500">Create your first note to track revenue, quantity, and totals.</p>
+              </div>
+            )}
           </div>
-        ) : notes.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {notes.map((note) => (
-              <NoteCard key={note.id} note={note} />
-            ))}
-          </div>
-        ) : (
-          <div className="text-center py-12 bg-gray-50 rounded-lg border border-gray-100">
-            <StickyNote className="h-12 w-12 text-gray-400 mx-auto mb-3" />
-            <h3 className="text-lg font-medium text-gray-900 mb-1">
-              No sales notes yet
-            </h3>
-            <p className="text-gray-600 mb-4">
-              Create your first sales note to get started
-            </p>
-          </div>
-        )}
+        </div>
       </div>
-    </>
+    </div>
   );
 }
 export default Note;

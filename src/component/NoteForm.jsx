@@ -1,180 +1,238 @@
-import React, { useState } from "react";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import React, { useState, useEffect } from "react";
+import { collection, addDoc, serverTimestamp, doc, updateDoc } from "firebase/firestore";
 import { db } from "../../firebaseconfig";
 import { useAuth } from "../context/AuthContext";
-import { PenLine } from "lucide-react";
+import { PenLine, X } from "lucide-react";
 
-function NoteForm() {
+function NoteForm({ editingNote, onEditComplete }) {
   const [title, setTitle] = useState("");
   const [content, setContent] = useState("");
   const [quantity, setQuantity] = useState("");
   const [pricePerComodity, setPricePerComodity] = useState("");
   const [totalAmount, setTotalAmount] = useState("");
-
-
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-
   const [success, setSuccess] = useState(false);
   
   // impoted states from AUthcontext
   const {currentUser, toggle} = useAuth();
 
-    const handleSubmit = async (e) => {
-     e.preventDefault();
-     setError("");
-     setSuccess(false);
-
-     if(!title.trim()) {
-      return setError("Title is required");
-        
-     }
-
-     try{
-        setLoading(true);
-        await addDoc(collection(db, "notes"),{
-            title:title.trim(),
-            quantity:quantity.trim(),
-            pricePerComodity:pricePerComodity.trim(),
-            totalAmount:totalAmount.trim(),
-            content:content.trim(),
-            userId: currentUser.uid,
-            createAt: serverTimestamp()
-
-        });
-
-        setTitle("");
-        setQuantity("");
-        setPricePerComodity("");
-        setTotalAmount("");
-        setContent("");
-        setSuccess(true);
-
-        setTimeout(() => setSuccess(false), 3000)
-     }catch(err){
-        setError("Failed to create note" + err.message)
-     }finally{
-        setLoading(false);
-     }
+  // Set form fields when editing a note
+  useEffect(() => {
+    if (editingNote) {
+      setTitle(editingNote.title || "");
+      setContent(editingNote.content || "");
+      setQuantity(editingNote.quantity || "");
+      setPricePerComodity(editingNote.pricePerComodity || "");
+      setTotalAmount(editingNote.totalAmount || "");
     }
+  }, [editingNote]);
+
+  const resetForm = () => {
+    setTitle("");
+    setQuantity("");
+    setPricePerComodity("");
+    setTotalAmount("");
+    setContent("");
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
+    setSuccess(false);
+
+    if (!title.trim()) {
+      return setError("Title is required");
+    }
+
+    try {
+      setLoading(true);
+      
+      if (editingNote) {
+        // Update existing note
+        const noteRef = doc(db, "notes", editingNote.id);
+        await updateDoc(noteRef, {
+          title: title.trim(),
+          quantity: quantity.trim(),
+          pricePerComodity: pricePerComodity.trim(),
+          totalAmount: totalAmount.trim(),
+          content: content.trim(),
+        });
+        setSuccess(true);
+        setTimeout(() => {
+          setSuccess(false);
+          resetForm();
+          if (onEditComplete) {
+            onEditComplete();
+          }
+        }, 2000);
+      } else {
+        // Create new note
+        await addDoc(collection(db, "notes"), {
+          title: title.trim(),
+          quantity: quantity.trim(),
+          pricePerComodity: pricePerComodity.trim(),
+          totalAmount: totalAmount.trim(),
+          content: content.trim(),
+          userId: currentUser.uid,
+          createAt: serverTimestamp(),
+        });
+        setSuccess(true);
+        setTimeout(() => {
+          setSuccess(false);
+          resetForm();
+        }, 2000);
+      }
+    } catch (err) {
+      setError(editingNote ? "Failed to update note: " + err.message : "Failed to create note: " + err.message);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleCancel = () => {
+    resetForm();
+    if (onEditComplete) {
+      onEditComplete();
+    }
+  };
 
 
   return (
     <div
       className={
         toggle
-          ? "bg-zinc-800 rounded-lg shadow-md p-6 mb-8"
-          : "bg-white rounded-lg shadow-md p-6 mb-8"
+          ? "bg-slate-900 rounded-3xl shadow-2xl ring-1 ring-white/10 p-7 mb-10"
+          : "bg-white rounded-3xl shadow-2xl ring-1 ring-slate-200 p-7 mb-10"
       }
     >
-      <div className="flex items-center mb-4">
-        <PenLine className=" h-5  w-5 text-blue-600 mr-2" />
-        <h2
-          className={
-            toggle
-              ? "text-xl font-semibold text-white"
-              : "text-xl font-semibold text-gray-800"
-          }
-        >
-          Add notes of your sales today
-        </h2>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between mb-6">
+        <div>
+          <div className="flex items-center gap-3">
+            <PenLine className="h-5 w-5 text-blue-600" />
+            <h2
+              className={
+                toggle
+                  ? "text-2xl font-semibold text-white"
+                  : "text-2xl font-semibold text-slate-900"
+              }
+            >
+              {editingNote ? "Edit sales note" : "Add a new sales note"}
+            </h2>
+          </div>
+          <p className={toggle ? "text-slate-300 mt-2" : "text-slate-600 mt-2"}>
+            Keep your sales records organized with a clean note entry form.
+          </p>
+        </div>
+        {editingNote && (
+          <button
+            type="button"
+            onClick={handleCancel}
+            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white"
+          >
+            <X className="h-4 w-4" /> Cancel edit
+          </button>
+        )}
       </div>
 
       {error && (
-        <div className="bg-red-50 text-red-700 p-3 rounded-md mb-4 text-sm">
+        <div className="rounded-2xl bg-rose-50 border border-rose-100 px-4 py-3 text-sm text-rose-700 mb-5">
           {error}
         </div>
       )}
       {success && (
-        <div className="bg-green-50 text-green-700 p-2 rounded-md mb-4 text-sm">
-          Note created successfully!
+        <div className="rounded-2xl bg-emerald-50 border border-emerald-100 px-4 py-3 text-sm text-emerald-700 mb-5">
+          {editingNote ? "Note updated successfully!" : "Note created successfully!"}
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
-        <div className="mb-4">
-          <label
-            htmlFor="title"
-            className={
-              toggle
-                ? "block text-sm font-medium text-white mb-1"
-                : "block text-sm font-medium text-gray-700 mb-1"
-            }
-          >
-            Title
-          </label>
-          <input
-            id="title"
-            type="text"
-            value={title}
-            placeholder="Sales Title"
-            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            onChange={(e) => setTitle(e.target.value)}
-          />
+      <form onSubmit={handleSubmit} className="space-y-5">
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label
+              htmlFor="title"
+              className={
+                toggle
+                  ? "block text-sm font-medium text-slate-200 mb-2"
+                  : "block text-sm font-medium text-slate-700 mb-2"
+              }
+            >
+              Title
+            </label>
+            <input
+              id="title"
+              type="text"
+              value={title}
+              placeholder="Sales Title"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              onChange={(e) => setTitle(e.target.value)}
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="quantity"
+              className={
+                toggle
+                  ? "block text-sm font-medium text-slate-200 mb-2"
+                  : "block text-sm font-medium text-slate-700 mb-2"
+              }
+            >
+              Quantity
+            </label>
+            <input
+              id="quantity"
+              type="number"
+              value={quantity}
+              placeholder="Quantity"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              onChange={(e) => setQuantity(e.target.value)}
+            />
+          </div>
         </div>
 
-        <div className="mb-4">
-          <label
-            htmlFor="quantity"
-            className={
-              toggle
-                ? "block text-sm font-medium text-white mb-1"
-                : "block text-sm font-medium text-gray-700 mb-1"
-            }
-          >
-            Quantity
-          </label>
-          <input
-            id="quantity"
-            type="number"
-            value={quantity}
-            placeholder="Quantity"
-            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            onChange={(e) => setQuantity(e.target.value)}
-          />
-        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          <div>
+            <label
+              htmlFor="pricepercomodity"
+              className={
+                toggle
+                  ? "block text-sm font-medium text-slate-200 mb-2"
+                  : "block text-sm font-medium text-slate-700 mb-2"
+              }
+            >
+              Price per commodity (₦)
+            </label>
+            <input
+              id="pricepercomodity"
+              type="number"
+              value={pricePerComodity}
+              placeholder="Price per commodity"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              onChange={(e) => setPricePerComodity(e.target.value)}
+            />
+          </div>
 
-        <div className="mb-4">
-          <label
-            htmlFor="pricepercomodity"
-            className={
-              toggle
-                ? "block text-sm font-medium text-white mb-1"
-                : "block text-sm font-medium text-gray-700 mb-1"
-            }
-          >
-            Price Per Comodity (₦)
-          </label>
-          <input
-            id="pricepercomodity"
-            type="number"
-            value={pricePerComodity}
-            placeholder="Price Per Comodity"
-            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            onChange={(e) => setPricePerComodity(e.target.value)}
-          />
-        </div>
-
-        <div className="mb-4">
-          <label
-            htmlFor="totalamount"
-            className={
-              toggle
-                ? "block text-sm font-medium text-white mb-1"
-                : "block text-sm font-medium text-gray-700 mb-1"
-            }
-          >
-            Total Amount (₦)
-          </label>
-          <input
-            id="totalamount"
-            type="number"
-            value={totalAmount}
-            placeholder="Total Amount"
-            className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            onChange={(e) => setTotalAmount(e.target.value)}
-          />
+          <div>
+            <label
+              htmlFor="totalamount"
+              className={
+                toggle
+                  ? "block text-sm font-medium text-slate-200 mb-2"
+                  : "block text-sm font-medium text-slate-700 mb-2"
+              }
+            >
+              Total amount (₦)
+            </label>
+            <input
+              id="totalamount"
+              type="number"
+              value={totalAmount}
+              placeholder="Total amount"
+              className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              onChange={(e) => setTotalAmount(e.target.value)}
+            />
+          </div>
         </div>
 
         <div>
@@ -182,30 +240,40 @@ function NoteForm() {
             htmlFor="content"
             className={
               toggle
-                ? "block text-sm font-medium text-white mb-1"
-                : "block text-sm font-medium text-gray-700 mb-1"
-            }
-          >
-            Content
-          </label>
-          <textarea
-            id="content"
-            type="text"
-            value={content}
-            placeholder="Write your sales description here"
-            className="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-indigo-500"
-            rows={4}
-            onChange={(e) => setContent(e.target.value)}
-          />
-        </div>
+                ? "block text-sm font-medium text-slate-200 mb-2"
+                : "block text-sm font-medium text-slate-700 mb-2"
+              }
+            >
+              Sales description
+            </label>
+            <textarea
+              id="content"
+              value={content}
+              placeholder="Write your sales description here"
+              className="w-full min-h-[140px] rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+              rows={4}
+              onChange={(e) => setContent(e.target.value)}
+            />
+          </div>
 
-        <button
-          type="submit"
-          className="w-full bg-blue-600 text-white py-2 my-4 rounded-md hover:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer"
-          disabled={loading}
-        >
-          {loading ? "Creating..." : "Create Note"}
-        </button>
+          <div className="space-y-3">
+            <button
+              type="submit"
+              className="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={loading}
+            >
+              {loading ? (editingNote ? "Updating..." : "Creating...") : editingNote ? "Update note" : "Create note"}
+            </button>
+            {editingNote && (
+              <button
+                type="button"
+                onClick={handleCancel}
+                className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              >
+                Cancel edit
+              </button>
+            )}
+          </div>
       </form>
     </div>
   );
