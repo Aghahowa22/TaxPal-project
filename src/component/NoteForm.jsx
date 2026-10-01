@@ -1,7 +1,13 @@
 import React, { useState, useEffect } from "react";
-import { collection, addDoc, serverTimestamp, doc, updateDoc } from "firebase/firestore";
+import {
+  collection,
+  addDoc,
+  serverTimestamp,
+  doc,
+  updateDoc,
+} from "firebase/firestore";
 import { db } from "../../firebaseconfig";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import { PenLine, X } from "lucide-react";
 
 function NoteForm({ editingNote, onEditComplete }) {
@@ -13,9 +19,9 @@ function NoteForm({ editingNote, onEditComplete }) {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
-  
+
   // impoted states from AUthcontext
-  const {currentUser, toggle} = useAuth();
+  const { currentUser, toggle } = useAuth();
 
   // Set form fields when editing a note
   useEffect(() => {
@@ -47,7 +53,7 @@ function NoteForm({ editingNote, onEditComplete }) {
 
     try {
       setLoading(true);
-      
+
       if (editingNote) {
         // Update existing note
         const noteRef = doc(db, "notes", editingNote.id);
@@ -84,7 +90,11 @@ function NoteForm({ editingNote, onEditComplete }) {
         }, 2000);
       }
     } catch (err) {
-      setError(editingNote ? "Failed to update note: " + err.message : "Failed to create note: " + err.message);
+      setError(
+        editingNote
+          ? "Failed to update note: " + err.message
+          : "Failed to create note: " + err.message,
+      );
     } finally {
       setLoading(false);
     }
@@ -96,7 +106,6 @@ function NoteForm({ editingNote, onEditComplete }) {
       onEditComplete();
     }
   };
-
 
   return (
     <div
@@ -142,7 +151,9 @@ function NoteForm({ editingNote, onEditComplete }) {
       )}
       {success && (
         <div className="rounded-2xl bg-emerald-50 border border-emerald-100 px-4 py-3 text-sm text-emerald-700 mb-5">
-          {editingNote ? "Note updated successfully!" : "Note created successfully!"}
+          {editingNote
+            ? "Note updated successfully!"
+            : "Note created successfully!"}
         </div>
       )}
 
@@ -242,38 +253,44 @@ function NoteForm({ editingNote, onEditComplete }) {
               toggle
                 ? "block text-sm font-medium text-slate-200 mb-2"
                 : "block text-sm font-medium text-slate-700 mb-2"
-              }
-            >
-              Sales description
-            </label>
-            <textarea
-              id="content"
-              value={content}
-              placeholder="Write your sales description here"
-              className="w-full min-h-[140px] rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-              rows={4}
-              onChange={(e) => setContent(e.target.value)}
-            />
-          </div>
+            }
+          >
+            Sales description
+          </label>
+          <textarea
+            id="content"
+            value={content}
+            placeholder="Write your sales description here"
+            className="w-full min-h-[140px] rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
+            rows={4}
+            onChange={(e) => setContent(e.target.value)}
+          />
+        </div>
 
-          <div className="space-y-3">
+        <div className="space-y-3">
+          <button
+            type="submit"
+            className="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={loading}
+          >
+            {loading
+              ? editingNote
+                ? "Updating..."
+                : "Creating..."
+              : editingNote
+                ? "Update note"
+                : "Create note"}
+          </button>
+          {editingNote && (
             <button
-              type="submit"
-              className="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
-              disabled={loading}
+              type="button"
+              onClick={handleCancel}
+              className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
-              {loading ? (editingNote ? "Updating..." : "Creating...") : editingNote ? "Update note" : "Create note"}
+              Cancel edit
             </button>
-            {editingNote && (
-              <button
-                type="button"
-                onClick={handleCancel}
-                className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
-              >
-                Cancel edit
-              </button>
-            )}
-          </div>
+          )}
+        </div>
       </form>
     </div>
   );

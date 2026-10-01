@@ -1,27 +1,25 @@
-import React from "react"
-import Navbar from "./component/Navbar"
+import React from "react";
+import Navbar from "./component/Navbar";
 import Landing from "./routes/Landing";
 import Login from "./routes/Login";
 import Signup from "./routes/Signup";
-import { Route, Routes, Navigate , replace} from "react-router-dom"
+import { Route, Routes, Navigate } from "react-router-dom";
 import About from "./routes/About";
 import Features from "./routes/Features";
 import Pricing from "./routes/Pricing";
 import { Landmark } from "lucide-react";
-import { useAuth } from "./context/AuthContext";
+import { useAuth } from "./context/useAuth";
 import ProtectedRoute from "./component/ProtectedRoute";
 import ForgotPassword from "./routes/ForgotPassword";
 import Note from "./routes/Note";
 import PayeCalculator from "./routes/PayeCalculator";
 
-
 function App() {
-
   // imported state from Authcontext
 
-  const {currentUser, loading} = useAuth();
+  const { currentUser, loading } = useAuth();
   // loaidng before the app starts
-  if(loading){
+  if (loading) {
     return (
       <div className="min-h-screen bg-slate-50 flex items-center justify-center">
         <div className="flex justify-center items-center text-5xl ">
@@ -34,7 +32,7 @@ function App() {
       </div>
     );
   }
- //  all navigation bar route
+  //  all navigation bar route
   return (
     <>
       <Navbar />
@@ -42,7 +40,11 @@ function App() {
         <Route
           path="/"
           element={
-            currentUser ? <Navigate to="/payecalculator" replace /> : <Landing />
+            currentUser ? (
+              <Navigate to="/payecalculator" replace />
+            ) : (
+              <Landing />
+            )
           }
         />
 
@@ -56,14 +58,22 @@ function App() {
         <Route
           path="/features"
           element={
-            currentUser ? <Navigate to="/payecalculator" replace /> : <Features />
+            currentUser ? (
+              <Navigate to="/payecalculator" replace />
+            ) : (
+              <Features />
+            )
           }
         />
 
         <Route
           path="/pricing"
           element={
-            currentUser ? <Navigate to="/payecalculator" replace /> : <Pricing />
+            currentUser ? (
+              <Navigate to="/payecalculator" replace />
+            ) : (
+              <Pricing />
+            )
           }
         />
 
@@ -114,12 +124,11 @@ function App() {
             </ProtectedRoute>
           }
         />
-
       </Routes>
     </>
   );
 }
 
-export default App
+export default App;
 
 // currentUser ? <Navigate to="/dashboard" replace /> :

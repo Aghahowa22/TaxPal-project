@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect } from "react";
+import React, { useState, useEffect } from "react";
 
 import {
   createUserWithEmailAndPassword,
@@ -11,13 +11,7 @@ import {
 } from "firebase/auth";
 
 import { auth } from "../../firebaseconfig";
-
-const AuthContext = createContext();
-
-// useAuth to be used all over the application
-export function useAuth() {
-  return useContext(AuthContext);
-}
+import { AuthContext } from "./auth-context";
 
 // authentication function
 
@@ -53,22 +47,18 @@ export function AuthProvider({ children }) {
     }
   }
 
-
   // google login servie from firebase
-  async function googleLogin () {
+  async function googleLogin() {
     const provider = new GoogleAuthProvider();
     const result = await signInWithPopup(auth, provider);
     return result;
-
   }
 
   // password reset function
 
   async function passwordReset(email) {
-    return sendPasswordResetEmail(auth,email);
-
-  };
-
+    return sendPasswordResetEmail(auth, email);
+  }
 
   // signout from dashboard functon
 
@@ -108,9 +98,5 @@ export function AuthProvider({ children }) {
   };
   // component to be used in the application
 
-  return (
-    <AuthContext.Provider value={value}>
-      {children}
-    </AuthContext.Provider>
-  )
+  return <AuthContext.Provider value={value}>{children}</AuthContext.Provider>;
 }

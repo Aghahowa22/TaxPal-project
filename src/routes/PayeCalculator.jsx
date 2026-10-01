@@ -20,15 +20,15 @@ const PayeCalculator = () => {
   const [sixthTax, setSixthTax] = useState("");
   const [seventhTax, setSeventhTax] = useState("");
   const [eightTax, setEightTax] = useState("");
-  const [ninethTax, setNinethTax] = useState("");
-  const [tenthTax, setTenthTax] = useState("");
+  // const [ninethTax, setNinethTax] = useState("");
+  // const [tenthTax, setTenthTax] = useState("");
 
   // display taxable income
   const [displayTaxableIncome, setDisplayTaxableIncome] = useState("");
   // display monthly income
   const [monthlyIncome, setMonthlyIncome] = useState("");
   // monthly payetax
-  const [monthlyTax, setMonthlyTax] = useState("");
+  // const [monthlyTax, setMonthlyTax] = useState("");
 
   // rent (20 percent of rent is subracted from the gross annual income)
   const [rent, setRent] = useState("0");

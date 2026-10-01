@@ -1,51 +1,69 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
-import { Landmark , Menu, X, User, LogOut} from 'lucide-react'
-import {useAuth} from '../context/AuthContext'
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { Landmark, Menu, X, User, LogOut } from "lucide-react";
+import { useAuth } from "../context/useAuth";
 
 const Navbar = () => {
-
-  const {currentUser, logout} = useAuth();
+  const { currentUser, logout } = useAuth();
   const navigate = useNavigate();
 
-
   const handleLogout = async () => {
-    try{
+    try {
       await logout();
-      navigate('/login');
-    }catch(error){
-      console.error("failed to logout" , error);
+      navigate("/login");
+    } catch (error) {
+      console.error("failed to logout", error);
     }
+  };
 
-  }
-
-
- const [click, setCLick] = useState(false);
+  const [click, setCLick] = useState(false);
 
   const handleClick = () => {
-    setCLick(!click)
-  }
+    setCLick(!click);
+  };
 
+  const content = (
+    <>
+      <div
+        onClick={handleClick}
+        className="z-50 md:hidden block absolute top-16 w-full h-screen right-0 left-0 bg-blue-800 transition "
+      >
+        <ul className="text-center text-xl p-20 ">
+          <Link to="/about">
+            {" "}
+            <li className="my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900">
+              About
+            </li>
+          </Link>
+          <Link to="/features">
+            <li className="my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900">
+              Features
+            </li>
+          </Link>
+          <Link to="/pricing">
+            <li className="my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900">
+              Pricing
+            </li>
+          </Link>
 
-  const content = <>
-    <div onClick={handleClick} className='z-50 md:hidden block absolute top-20 w-full h-screen right-0 left-0 bg-blue-600 transition '>
-         
-      <ul className='text-center text-xl p-20 '>
-        <Link to="/about" > <li className='my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900'>About</li></Link> 
-        <Link to="/features" ><li className='my-0 py-4 text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Features</li></Link> 
-        <Link to="/pricing" ><li className='my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Pricing</li></Link>  
-     
-
-        <Link to="/login" ><li className='my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900'>Sign in</li></Link>
-        <Link to="/signup" ><li className='my-4 py-4 bg-amber-50 text-blue-600 rounded-full hover:opacity-85'>Get started today</li></Link>
-      </ul>
-          
-    </div>
-  </>
+          <Link to="/login">
+            <li className="my-0 py-4  text-amber-50 border-b border-blue-800 hover:bg-blue-900">
+              Sign in
+            </li>
+          </Link>
+          <Link to="/signup">
+            <li className="my-4 py-4 bg-amber-50 text-blue-600 rounded-full hover:opacity-85">
+              Get started today
+            </li>
+          </Link>
+        </ul>
+      </div>
+    </>
+  );
   return (
     <nav>
       <div>
-        <div className="h-10vh flex justify-between px-5 lg:px-20 py-8 ">
+        <div className="h-10vh bg-sky-100 flex justify-between px-5 lg:px-20 py-4 ">
           <div className="flex items-center ">
             <Link to="/" className="flex text-2xl ">
               <Landmark className="h-8 w-10  text-blue-600 " />
@@ -58,7 +76,7 @@ const Navbar = () => {
 
           {currentUser ? (
             <>
-              <div className='flex space-x-4'>
+              <div className="flex space-x-4">
                 <div className="flex items-center text-sm text-gray-600">
                   <User className="h-4 w-4 mr-1" />
                   <span className="hidden md:inline">{currentUser.email}</span>
@@ -103,7 +121,7 @@ const Navbar = () => {
               <div className="md:hidden">{click && content}</div>
 
               <button
-                className="block md:hidden  transition"
+                className="block md:hidden  transition cursor-pointer"
                 onClick={handleClick}
               >
                 {click ? <X /> : <Menu />}
@@ -114,6 +132,6 @@ const Navbar = () => {
       </div>
     </nav>
   );
-}
+};
 
-export default Navbar
+export default Navbar;

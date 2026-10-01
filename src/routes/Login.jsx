@@ -1,14 +1,14 @@
-import React, { useState } from 'react'
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { Landmark,Mail ,LockKeyhole,Eye,EyeOff} from "lucide-react";
-import { useAuth } from '../context/AuthContext';
-import SwiperHook from '../component/SwiperHook';
-import Footer from '../component/Footer';
+import { Landmark, Mail, LockKeyhole, Eye, EyeOff } from "lucide-react";
+import { useAuth } from "../context/useAuth";
+import SwiperHook from "../component/SwiperHook";
+import Footer from "../component/Footer";
 
 const Login = () => {
   // email and password states
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
   // error and loading states
   const [error, setError] = useState();
@@ -17,40 +17,35 @@ const Login = () => {
   const [check, setCheck] = useState(false);
   const handleCheckBoxChange = (e) => {
     setCheck(e.target.checked);
-  }
+  };
   // visible password function
   const visiblePassword = () => {
-    setShowPassword(!showPassword)
-  }
+    setShowPassword(!showPassword);
+  };
 
   // imported states from Authcontext
-  const {login, googleLogin} = useAuth();
+  const { login, googleLogin } = useAuth();
   const navigate = useNavigate();
 
-  // form login function 
+  // form login function
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('')
+    setError("");
 
-    if(!email || !password){
+    if (!email || !password) {
       return setError("Please fill all fields");
     }
 
-
-    try{
+    try {
       setLoading(true);
-       await login(email,password)
-      navigate('/payecalculator')
-    }catch(err){
-      setError("failed to log in " + (err.message))
-    }finally{
-      setLoading(false)
+      await login(email, password);
+      navigate("/payecalculator");
+    } catch (err) {
+      setError("failed to log in " + err.message);
+    } finally {
+      setLoading(false);
     }
-
-    
-
-  }
-
+  };
 
   return (
     <div>
@@ -211,11 +206,11 @@ const Login = () => {
           </div>
         </div>
       </div>
-      <div>
+      <div className="hidden md:block">
         <Footer />
       </div>
     </div>
   );
-}
+};
 
-export default Login
+export default Login;

@@ -1,47 +1,41 @@
-import React, { useState } from 'react'
-import { Link, useNavigate } from "react-router-dom";
-import { Landmark,Mail } from "lucide-react";
-import { useAuth } from '../context/AuthContext';
-import SwiperHook from '../component/SwiperHook';
-import Footer from '../component/Footer';
-
+import React, { useState } from "react";
+import { Link } from "react-router-dom";
+import { Landmark, Mail } from "lucide-react";
+import { useAuth } from "../context/useAuth";
+import SwiperHook from "../component/SwiperHook";
+import Footer from "../component/Footer";
 
 const ForgotPassword = () => {
+  const [email, setEmail] = useState("");
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [loading, setLoading] = useState(false);
 
-    const [email, setEmail] = useState('');
-    const [error, setError] = useState('');
-    const [success, setSuccess] = useState('');
-    const [loading, setLoading]= useState(false);
+  const { passwordReset } = useAuth();
 
-    const {passwordReset, currentUser} = useAuth();
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setError("");
 
-    const handleSubmit = async (e) => {
-      e.preventDefault();
-      setError("");
-
-      if (!email ) {
-        return setError("Enter your email");
-
-      }
-
-      try {
-        setSuccess("")
-        setLoading(true);
-        await passwordReset(email);
-        setSuccess("Link sent successfully!");
-
-        setTimeout(() => setSuccess(), 4000);
-        
-      }catch (err) {
-        setError("Failed to reset password " + err.message);
-        setTimeout(() => setError(), 4000)
-        
-      } finally {
-        setLoading(false);
-        setEmail("");
-      }
-      
+    if (!email) {
+      return setError("Enter your email");
     }
+
+    try {
+      setSuccess("");
+      setLoading(true);
+      await passwordReset(email);
+      setSuccess("Link sent successfully!");
+
+      setTimeout(() => setSuccess(), 4000);
+    } catch (err) {
+      setError("Failed to reset password " + err.message);
+      setTimeout(() => setError(), 4000);
+    } finally {
+      setLoading(false);
+      setEmail("");
+    }
+  };
 
   return (
     <div>
@@ -134,6 +128,6 @@ const ForgotPassword = () => {
       </div>
     </div>
   );
-}
+};
 
-export default ForgotPassword
+export default ForgotPassword;

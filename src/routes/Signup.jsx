@@ -1,65 +1,61 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { CaseUpper, Landmark, Eye, EyeOff } from "lucide-react";
-import { useAuth } from "../context/AuthContext";
+import { useAuth } from "../context/useAuth";
 import SwiperHook from "../component/SwiperHook";
 import Footer from "../component/Footer";
 
 const Signup = () => {
   // name input states
-  const [firstName, setFirsttName] = useState('');
-  const [lastName, setLastName] = useState('');
+  const [firstName, setFirsttName] = useState("");
+  const [lastName, setLastName] = useState("");
   // email and password input state
-  const [email, setEmail] = useState('');
-  const [password, setPassword] =useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   // confrim password input state
-  const [confirmPassword, setConfirmPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState("");
   // displayed errors states
   const [loading, setLoading] = useState();
   const [error, setError] = useState();
   // visible password states and functions
   const [showPassword, setShowPassword] = useState(false);
   const handleVisiblePassword = () => {
-      setShowPassword(!showPassword);
-  }
+    setShowPassword(!showPassword);
+  };
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
   const handleVisiblePasswordConfirm = () => {
     setShowPasswordConfirm(!showPasswordConfirm);
-
-  }
+  };
   // imported states from AuthContext
-  const {signup} = useAuth();
+  const { signup } = useAuth();
   const navigate = useNavigate();
 
   // form submit function
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setError('');
+    setError("");
 
-    if(!firstName || !lastName || !email || !password || !confirmPassword){
-      return setError("Please fill all fields!")
+    if (!firstName || !lastName || !email || !password || !confirmPassword) {
+      return setError("Please fill all fields!");
     }
 
-    if(password !== confirmPassword){
-      return setError("Passwords do not match!")
+    if (password !== confirmPassword) {
+      return setError("Passwords do not match!");
     }
-    if(password.length < 8){
-      return setError("Password must be at least 8 characters")
+    if (password.length < 8) {
+      return setError("Password must be at least 8 characters");
     }
 
-    try{
+    try {
       setLoading(true);
-      await signup(email,password);
-      navigate('/payecalculator')
-    }catch(err){
-      setError("Failed to create an account " + (err.message))
-    }finally{
+      await signup(email, password);
+      navigate("/payecalculator");
+    } catch (err) {
+      setError("Failed to create an account " + err.message);
+    } finally {
       setLoading(false);
     }
-
-    
-  }
-
+  };
 
   return (
     <div>
@@ -177,7 +173,7 @@ const Signup = () => {
                         </div>
                       </div>
                     </div>
-                    
+
                     <label
                       htmlFor="confirmpassword"
                       className="block text-sm font-medium mb-1"
@@ -233,7 +229,7 @@ const Signup = () => {
           </div>
         </div>
       </div>
-      <div>
+      <div className="hidden md:block">
         <Footer />
       </div>
     </div>

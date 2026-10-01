@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React  from "react";
 import aboutPhoto1 from "../assets/theNigeriaTaxReforms.avif";
 import Footer from "../component/Footer";
 

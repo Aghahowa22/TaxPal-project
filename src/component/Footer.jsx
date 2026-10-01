@@ -1,174 +1,140 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
-import { Landmark } from 'lucide-react';
+import React from "react";
+import { Link } from "react-router-dom";
+import { Landmark, ArrowRight } from "lucide-react";
 
 const Footer = () => {
+  const quickLinks = [
+    { label: "Home", to: "/" },
+    { label: "Features", to: "/features" },
+    { label: "Pricing", to: "/pricing" },
+    { label: "About", to: "/about" },
+  ];
+
+  const tools = [
+    { label: "Tax Calculator", to: "/payecalculator" },
+    { label: "Sales Notes", to: "/note" },
+    { label: "Login", to: "/login" },
+    { label: "Sign up", to: "/signup" },
+  ];
+
   return (
-    <div>
-      <section className="py-32 px-20 bg-slate-800">
-        <div className="container">
-          <footer>
-            <div className="grid grid-cols-2 gap-8 lg:grid-cols-6">
-              <div className="col-span-2 flex h-full items-center justify-between md:items-start lg:col-span-3 lg:flex-col">
-                <div className="flex items-center ">
-                  <Link to="/" className="flex text-2xl ">
-                    <Landmark className="h-8 w-10  text-blue-600 " />
-                    <div className="flex items-center">
-                      <span className="font-bold">Tax</span>
-                      <span className="text-blue-600 font-extrabold">PaL</span>
-                    </div>
-                  </Link>
+    <footer className="bg-slate-900 text-slate-200">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="py-12 sm:py-14">
+          <div className="grid gap-10 lg:grid-cols-[1.4fr_1fr_1fr]">
+            <div className="space-y-6">
+              <Link to="/" className="inline-flex items-center gap-3">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-600/10 ring-1 ring-blue-500/30">
+                  <Landmark className="h-6 w-6 text-blue-500" />
                 </div>
-                <ul className="flex items-center space-x-6 text-amber-50">
-                  <li className="font-medium hover:opacity-85">
-                    {/* <a href="#">
-                      <svg
-                        stroke="currentColor"
-                        fill="currentColor"
-                        stroke-width="0"
-                        viewBox="0 0 640 512"
-                        className="size-6"
-                        height="1em"
-                        width="1em"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M524.531,69.836a1.5,1.5,0,0,0-.764-.7A485.065,485.065,0,0,0,404.081,32.03a1.816,1.816,0,0,0-1.923.91,337.461,337.461,0,0,0-14.9,30.6,447.848,447.848,0,0,0-134.426,0,309.541,309.541,0,0,0-15.135-30.6,1.89,1.89,0,0,0-1.924-.91A483.689,483.689,0,0,0,116.085,69.137a1.712,1.712,0,0,0-.788.676C39.068,183.651,18.186,294.69,28.43,404.354a2.016,2.016,0,0,0,.765,1.375A487.666,487.666,0,0,0,176.02,479.918a1.9,1.9,0,0,0,2.063-.676A348.2,348.2,0,0,0,208.12,430.4a1.86,1.86,0,0,0-1.019-2.588,321.173,321.173,0,0,1-45.868-21.853,1.885,1.885,0,0,1-.185-3.126c3.082-2.309,6.166-4.711,9.109-7.137a1.819,1.819,0,0,1,1.9-.256c96.229,43.917,200.41,43.917,295.5,0a1.812,1.812,0,0,1,1.924.233c2.944,2.426,6.027,4.851,9.132,7.16a1.884,1.884,0,0,1-.162,3.126,301.407,301.407,0,0,1-45.89,21.83,1.875,1.875,0,0,0-1,2.611,391.055,391.055,0,0,0,30.014,48.815,1.864,1.864,0,0,0,2.063.7A486.048,486.048,0,0,0,610.7,405.729a1.882,1.882,0,0,0,.765-1.352C623.729,277.594,590.933,167.465,524.531,69.836ZM222.491,337.58c-28.972,0-52.844-26.587-52.844-59.239S193.056,219.1,222.491,219.1c29.665,0,53.306,26.82,52.843,59.239C275.334,310.993,251.924,337.58,222.491,337.58Zm195.38,0c-28.971,0-52.843-26.587-52.843-59.239S388.437,219.1,417.871,219.1c29.667,0,53.307,26.82,52.844,59.239C470.715,310.993,447.538,337.58,417.871,337.58Z"></path>
-                      </svg>
-                    </a> */}
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    {/* <a href="#">
-                      <svg
-                        stroke="currentColor"
-                        fill="currentColor"
-                        stroke-width="0"
-                        viewBox="0 0 512 512"
-                        className="size-6"
-                        height="1em"
-                        width="1em"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path d="M459.37 151.716c.325 4.548.325 9.097.325 13.645 0 138.72-105.583 298.558-298.558 298.558-59.452 0-114.68-17.219-161.137-47.106 8.447.974 16.568 1.299 25.34 1.299 49.055 0 94.213-16.568 130.274-44.832-46.132-.975-84.792-31.188-98.112-72.772 6.498.974 12.995 1.624 19.818 1.624 9.421 0 18.843-1.3 27.614-3.573-48.081-9.747-84.143-51.98-84.143-102.985v-1.299c13.969 7.797 30.214 12.67 47.431 13.319-28.264-18.843-46.781-51.005-46.781-87.391 0-19.492 5.197-37.36 14.294-52.954 51.655 63.675 129.3 105.258 216.365 109.807-1.624-7.797-2.599-15.918-2.599-24.04 0-57.828 46.782-104.934 104.934-104.934 30.213 0 57.502 12.67 76.67 33.137 23.715-4.548 46.456-13.32 66.599-25.34-7.798 24.366-24.366 44.833-46.132 57.827 21.117-2.273 41.584-8.122 60.426-16.243-14.292 20.791-32.161 39.308-52.628 54.253z"></path>
-                      </svg>
-                    </a> */}
-                  </li>
-                </ul>
-              </div>
-              <div
-                data-orientation="horizontal"
-                role="none"
-                className="shrink-0 bg-border h-[1px] w-full col-span-2 my-6 lg:hidden"
-              ></div>
-              <div>
-                <h3 className="mb-4 text-amber-50 font-bold">Product</h3>
-                <ul className="space-y-4 text-amber-50">
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Overview</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Pricing</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Marketplace</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Features</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Integrations</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Pricing</a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 text-amber-50 font-bold">Company</h3>
-                <ul className="space-y-4 text-amber-50">
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">About</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Team</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Blog</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Careers</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Contact</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Privacy</a>
-                  </li>
-                </ul>
-              </div>
-              <div>
-                <h3 className="mb-4 text-amber-50 font-bold">Resources</h3>
-                <ul className="space-y-4 text-amber-50">
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Help</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Sales</a>
-                  </li>
-                  <li className="font-medium hover:opacity-85">
-                    <a href="#">Advertise</a>
-                  </li>
-                </ul>
+                <div className="text-2xl font-bold tracking-tight text-white">
+                  <span>Tax</span>
+                  <span className="text-blue-500">PaL</span>
+                </div>
+              </Link>
+
+              <p className="max-w-md text-sm leading-6 text-slate-300">
+                Helping businesses and individuals simplify tax planning,
+                calculation, and record keeping with a cleaner, smarter
+                workflow.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 text-sm text-slate-300">
+                <Link to="/features" className="transition hover:text-white">
+                  Features
+                </Link>
+                <span className="text-slate-600">•</span>
+                <Link to="/pricing" className="transition hover:text-white">
+                  Pricing
+                </Link>
+                <span className="text-slate-600">•</span>
+                <Link to="/about" className="transition hover:text-white">
+                  About
+                </Link>
               </div>
             </div>
-            <div
-              data-orientation="horizontal"
-              role="none"
-              className=" shrink-0 bg-border h-[1px] w-full my-14 lg:my-10"
-            ></div>
-            <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-center">
+
+            <div>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Company
+              </h3>
+              <ul className="space-y-3 text-sm text-slate-300">
+                {quickLinks.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.to} className="transition hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="mb-4 text-sm font-semibold uppercase tracking-[0.12em] text-slate-400">
+                Tools
+              </h3>
+              <ul className="space-y-3 text-sm text-slate-300">
+                {tools.map((link) => (
+                  <li key={link.label}>
+                    <Link to={link.to} className="transition hover:text-white">
+                      {link.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-10 rounded-2xl border border-slate-700 bg-slate-800/80 p-4 sm:p-6">
+            <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="mb-2 text-3xl text-amber-50 font-semibold lg:text-4xl">
-                  Join our newsletter
+                <p className="text-lg font-semibold text-white">
+                  Stay informed
                 </p>
-                <p className="text-amber-50">
-                  Get exclusive news, features, and updates.
+                <p className="mt-1 text-sm text-slate-300">
+                  Get practical tax updates and product news.
                 </p>
               </div>
-              <div className="lg:flex w-full max-w-md items-center space-x-2">
+
+              <div className="flex w-full max-w-md flex-col gap-3 sm:flex-row">
                 <input
                   type="email"
-                  className="flex h-10 w-full rounded-md border border-input bg-white px-3 py-2 text-sm ring-offset-background file:border-0 file:bg-transparent file:text-sm file:font-medium  focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50"
-                  placeholder="Email"
+                  aria-label="Email address"
+                  placeholder="Email address"
+                  className="h-11 w-full rounded-xl border border-slate-600 bg-slate-900 px-3 text-sm text-white placeholder:text-slate-400 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20"
                 />
                 <button
-                  className="w-full my-4  inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-zinc-900 text-white hover:opacity-75 cursor-pointer h-10 px-4 py-2"
-                  type="submit"
+                  type="button"
+                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition hover:bg-blue-500"
                 >
                   Subscribe
+                  <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
             </div>
-            <div
-              data-orientation="horizontal"
-              role="none"
-              className="shrink-0 bg-border h-[1px] w-full my-10 lg:my-10"
-            ></div>
-            <div className="flex flex-col justify-between gap-4 text-sm font-medium text-amber-50 md:flex-row md:items-center">
-              <ul className="flex gap-8">
-                <li className="underline hover:opacity-85">
-                  <a href="#"> Terms and Conditions</a>
-                </li>
-                <li className="underline hover:opacity-85">
-                  <a href="#"> Privacy Policy</a>
-                </li>
-              </ul>
-              <p>© 2025 EraTech. All rights reserved.</p>
-            </div>
-          </footer>
+          </div>
         </div>
-      </section>
-    </div>
-  );
-}
 
-export default Footer
+        <div className="border-t border-slate-700">
+          <div className="flex flex-col gap-3 py-5 text-sm text-slate-400 sm:flex-row sm:items-center sm:justify-between">
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/" className="hover:text-slate-200">
+                Terms
+              </Link>
+              <Link to="/" className="hover:text-slate-200">
+                Privacy
+              </Link>
+              <Link to="/about" className="hover:text-slate-200">
+                Contact
+              </Link>
+            </div>
+
+            <p>© {new Date().getFullYear()} TaxPaL. All rights reserved.</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+};
+
+export default Footer;

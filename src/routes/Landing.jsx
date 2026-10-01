@@ -40,8 +40,8 @@ const Landing = () => {
               className="border border-slate-600 p-3 mx-4 rounded-full hover:opacity-60"
             >
               <span className="flex items-center gap-3">
-                <MoveRight className="text-blue-600" />
                 Continue your documentation
+                <MoveRight className="text-blue-600" />
               </span>
             </Link>
           </div>
@@ -189,7 +189,7 @@ const Landing = () => {
           </div>
         </div>
         <h1 className="text-1xl py-10 font-bold text-center  lg:text-4xl text-pretty text-slate-800 sm:text-2xl ">
-          Our Partners 
+          Our Partners
         </h1>
 
         <section>

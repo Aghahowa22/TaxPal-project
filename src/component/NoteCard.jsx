@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { doc, deleteDoc, updateDoc } from "firebase/firestore";
+import { doc, deleteDoc } from "firebase/firestore";
 import { db } from "../../firebaseconfig";
 import { PenLine, Trash2 } from "lucide-react";
 
