@@ -123,7 +123,7 @@ const ForgotPassword = () => {
           </div>
         </div>
       </div>
-      <div>
+      <div className="hidden md:block">
         <Footer />
       </div>
     </div>
