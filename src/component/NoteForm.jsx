@@ -28,9 +28,11 @@ function NoteForm({ editingNote, onEditComplete }) {
     if (editingNote) {
       setTitle(editingNote.title || "");
       setContent(editingNote.content || "");
-      setQuantity(editingNote.quantity || "");
-      setPricePerComodity(editingNote.pricePerComodity || "");
-      setTotalAmount(editingNote.totalAmount || "");
+      setQuantity(formatNumberWithCommas(editingNote.quantity || ""));
+      setPricePerComodity(
+        formatNumberWithCommas(editingNote.pricePerComodity || ""),
+      );
+      setTotalAmount(formatNumberWithCommas(editingNote.totalAmount || ""));
     }
   }, [editingNote]);
 
@@ -41,6 +43,23 @@ function NoteForm({ editingNote, onEditComplete }) {
     setTotalAmount("");
     setContent("");
   };
+
+  const formatNumberWithCommas = (value) => {
+    const [wholePart, decimalPart] = String(value).replace(/,/g, "").split(".");
+    const wholeNumber = wholePart.replace(/[^0-9]/g, "");
+
+    if (!wholeNumber)
+      return decimalPart !== undefined
+        ? `0.${decimalPart.replace(/[^0-9]/g, "")}`
+        : "";
+
+    const formattedWhole = Number(wholeNumber).toLocaleString("en-US");
+    return decimalPart !== undefined
+      ? `${formattedWhole}.${decimalPart.replace(/[^0-9]/g, "")}`
+      : formattedWhole;
+  };
+
+  const normalizeNumber = (value) => String(value).replace(/,/g, "");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -59,9 +78,9 @@ function NoteForm({ editingNote, onEditComplete }) {
         const noteRef = doc(db, "notes", editingNote.id);
         await updateDoc(noteRef, {
           title: title.trim(),
-          quantity: quantity.trim(),
-          pricePerComodity: pricePerComodity.trim(),
-          totalAmount: totalAmount.trim(),
+          quantity: normalizeNumber(quantity),
+          pricePerComodity: normalizeNumber(pricePerComodity),
+          totalAmount: normalizeNumber(totalAmount),
           content: content.trim(),
         });
         setSuccess(true);
@@ -76,9 +95,9 @@ function NoteForm({ editingNote, onEditComplete }) {
         // Create new note
         await addDoc(collection(db, "notes"), {
           title: title.trim(),
-          quantity: quantity.trim(),
-          pricePerComodity: pricePerComodity.trim(),
-          totalAmount: totalAmount.trim(),
+          quantity: normalizeNumber(quantity),
+          pricePerComodity: normalizeNumber(pricePerComodity),
+          totalAmount: normalizeNumber(totalAmount),
           content: content.trim(),
           userId: currentUser.uid,
           createAt: serverTimestamp(),
@@ -137,9 +156,9 @@ function NoteForm({ editingNote, onEditComplete }) {
           <button
             type="button"
             onClick={handleCancel}
-            className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-white/90 px-4 py-2 text-sm font-medium text-slate-700 shadow-sm transition hover:bg-white"
+            className="inline-flex items-center gap-2 rounded-full border text-center border-slate-200 bg-white/90 px-4 py-2 text-sm cursor-pointer font-medium text-slate-700 shadow-sm transition hover:bg-white"
           >
-            <X className="h-4 w-4" /> Cancel edit
+            <X className="h-4 w-4" /> 
           </button>
         )}
       </div>
@@ -193,11 +212,14 @@ function NoteForm({ editingNote, onEditComplete }) {
             </label>
             <input
               id="quantity"
-              type="number"
+              type="text"
+              inputMode="decimal"
               value={quantity}
               placeholder="Quantity"
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-              onChange={(e) => setQuantity(e.target.value)}
+              onChange={(e) =>
+                setQuantity(formatNumberWithCommas(e.target.value))
+              }
             />
           </div>
         </div>
@@ -216,11 +238,14 @@ function NoteForm({ editingNote, onEditComplete }) {
             </label>
             <input
               id="pricepercomodity"
-              type="number"
+              type="text"
+              inputMode="decimal"
               value={pricePerComodity}
               placeholder="Price per commodity"
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-              onChange={(e) => setPricePerComodity(e.target.value)}
+              onChange={(e) =>
+                setPricePerComodity(formatNumberWithCommas(e.target.value))
+              }
             />
           </div>
 
@@ -237,11 +262,14 @@ function NoteForm({ editingNote, onEditComplete }) {
             </label>
             <input
               id="totalamount"
-              type="number"
+              type="text"
+              inputMode="decimal"
               value={totalAmount}
               placeholder="Total amount"
               className="w-full rounded-2xl border border-slate-300 bg-slate-50 px-4 py-3 text-slate-900 shadow-sm outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
-              onChange={(e) => setTotalAmount(e.target.value)}
+              onChange={(e) =>
+                setTotalAmount(formatNumberWithCommas(e.target.value))
+              }
             />
           </div>
         </div>
@@ -270,7 +298,7 @@ function NoteForm({ editingNote, onEditComplete }) {
         <div className="space-y-3">
           <button
             type="submit"
-            className="w-full rounded-2xl bg-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-2xl bg-blue-600 cursor-pointer px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-blue-500/10 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-60"
             disabled={loading}
           >
             {loading
@@ -285,7 +313,7 @@ function NoteForm({ editingNote, onEditComplete }) {
             <button
               type="button"
               onClick={handleCancel}
-              className="w-full rounded-2xl border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
+              className="w-full rounded-2xl cursor-pointer  border border-slate-300 bg-white px-5 py-3 text-sm font-medium text-slate-700 transition hover:bg-slate-50"
             >
               Cancel edit
             </button>

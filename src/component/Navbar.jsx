@@ -135,7 +135,7 @@ const Navbar = () => {
       </nav>
 
       {showLogoutModal && (
-        <div className="fixed top-18 right-0  z-[60] flex items-center justify-center bg-slate-950/40 p-4 backdrop-blur-sm">
+        <div className="fixed top-14 right-0  z-[60] flex items-center justify-center  p-4 backdrop-blur-sm">
           <div className="mx-auto w-full max-w-md rounded-[1.75rem] border border-slate-200 bg-white p-6 shadow-[0_30px_80px_rgba(15,23,42,0.18)]">
             <div className="flex items-start gap-4">
               <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-amber-100 text-amber-600">

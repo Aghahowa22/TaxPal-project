@@ -1,6 +1,45 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 
+const formatDigitsWithCommas = (value) => {
+  const digitsOnly = value.replace(/[^0-9]/g, "");
+  if (!digitsOnly) return "";
+  return Number(digitsOnly).toLocaleString("en-US");
+};
+
+const parseFormattedNumber = (value) =>
+  parseFloat(String(value).replace(/,/g, "")) || 0;
+
+const formatMoney = (value) =>
+  parseFormattedNumber(value).toLocaleString("en-US", {
+    minimumFractionDigits: 3,
+    maximumFractionDigits: 3,
+  });
+
+const calculateAnnualPaye = (taxableIncome) => {
+  if (taxableIncome <= 800000) return 0;
+
+  let remaining = taxableIncome - 800000;
+  let tax = 0;
+
+  const bands = [
+    [2200000, 0.15],
+    [6800000, 0.18],
+    [4000000, 0.21],
+    [12000000, 0.23],
+  ];
+
+  for (const [bandLimit, rate] of bands) {
+    if (remaining <= 0) break;
+    const taxableInBand = Math.min(remaining, bandLimit);
+    tax += taxableInBand * rate;
+    remaining -= taxableInBand;
+  }
+
+  if (remaining > 0) tax += remaining * 0.25;
+  return tax;
+};
+
 const PayeCalculator = () => {
   // gross annual income state
   const [grossInput, setGrossInput] = useState("");
@@ -11,17 +50,8 @@ const PayeCalculator = () => {
   const [loanInterestInput, setLoanInterestInput] = useState("0");
   const [lifeInsuranceInput, setLifeInsuranceInput] = useState("0");
   const [other, setOther] = useState("0");
-  // tax bracket states
-  const [firstTax, setFirstTax] = useState("");
-  const [secondTax, setSecondTax] = useState("");
-  const [thirdTax, setThirdTax] = useState("");
-  const [fourthTax, setFourthTax] = useState("");
-  const [fifthTax, setFifthTax] = useState("");
-  const [sixthTax, setSixthTax] = useState("");
-  const [seventhTax, setSeventhTax] = useState("");
-  const [eightTax, setEightTax] = useState("");
-  // const [ninethTax, setNinethTax] = useState("");
-  // const [tenthTax, setTenthTax] = useState("");
+  // tax result state
+  const [annualTax, setAnnualTax] = useState(0);
 
   // display taxable income
   const [displayTaxableIncome, setDisplayTaxableIncome] = useState("");
@@ -36,148 +66,66 @@ const PayeCalculator = () => {
   // error display
   const [error, setError] = useState("");
 
+  // loading state
+  const [isCalculating, setIsCalculating] = useState(false);
+
   // taxable income function
-  const handleSubmit = () => {
+  const handleSubmit = async () => {
+    setIsCalculating(true);
     setError("");
+    setAnnualTax(0);
+
+    const grossIncome = parseFormattedNumber(grossInput);
 
     if (!grossInput.trim()) {
+      setDisplayTaxableIncome(0);
+      setMonthlyIncome(0);
       setError("Please Enter your Annual Gross Income.");
+      setIsCalculating(false);
+      return;
     }
-    if (parseFloat(grossInput) <= 800000) {
+
+    if (grossIncome <= 800000) {
+      setDisplayTaxableIncome(grossIncome);
+      setMonthlyIncome((grossIncome / 12).toFixed(3));
       setError(
-        "Your Income is not taxable. Your taxable income need to be above 800,000 to be taxed"
+        "Your Income is not taxable. Your taxable income need to be above 800,000 to be taxed",
       );
+      setIsCalculating(false);
+      return;
     }
 
     try {
-      if (
-        !nhfInput ||
-        !nhisInput ||
-        !pensionInput ||
-        !lifeInsuranceInput ||
-        !loanInterestInput ||
-        !rent ||
-        !other
-      ) {
-        setDisplayTaxableIncome(grossInput);
-        // displaying monthly income
-        const monthlySalary = parseFloat(grossInput) / 12;
-        setMonthlyIncome(monthlySalary.toFixed(3));
-      } else {
-        const deductions =
-          parseFloat(nhfInput) +
-          parseFloat(nhisInput) +
-          parseFloat(loanInterestInput) +
-          parseFloat(pensionInput) +
-          parseFloat(other) +
-          parseFloat(lifeInsuranceInput);
-        // 20 percnt of the rent is subtracted from the gross income
-        const rentPercent = rent / 5;
-        const allDeductions = deductions + rentPercent;
-        const taxableIncome = parseFloat(grossInput) - allDeductions;
-        if (allDeductions > 0.3 * parseFloat(grossInput)) {
-          setError(
-            "Note: Your dedcutions are currently more than 30% of your Gross Income please check your deductions or reduce them for you are violating the tax law"
-          );
-        }
-        setDisplayTaxableIncome(taxableIncome.toFixed(3));
-        // display all tax range using conditional statement
-        const newTaxableIncome = taxableIncome - 800000;
-        // first tax deduction bracket range 220000 and below after subtractiong 800,000 @15 percent
+      await new Promise((resolve) => setTimeout(resolve, 300));
 
-        if (newTaxableIncome <= 2200000) {
-          const secondTaxableIncome = 0.15 * newTaxableIncome;
-          setFirstTax(secondTaxableIncome);
-        }
-        // second tax deduction bracket range 9,000,000 and below @18 percent
-        if (newTaxableIncome <= 9000000) {
-          const thirdTaxableIncome = newTaxableIncome - 2200000;
-          const fourthTaxableIncome = 0.18 * thirdTaxableIncome;
-          const constantValue1 = 0.15 * 2200000;
-          const finalTaxableIncome = constantValue1 + fourthTaxableIncome;
-          setSecondTax(finalTaxableIncome);
-        }
-        // third tax deductin brracket range 13000000 and below @21 percent
+      const deductions =
+        parseFormattedNumber(nhfInput) +
+        parseFormattedNumber(nhisInput) +
+        parseFormattedNumber(loanInterestInput) +
+        parseFormattedNumber(pensionInput) +
+        parseFormattedNumber(other) +
+        parseFormattedNumber(lifeInsuranceInput);
 
-        if (newTaxableIncome < 13000000) {
-          const range13TaxableIncome = newTaxableIncome - 2200000;
-          if (range13TaxableIncome > 9000000) {
-            const range13TaxableIncome2 = range13TaxableIncome - 9000000;
-            const range13TaxableIncome3 = 0.21 * range13TaxableIncome2;
-            const konstant11 = 0.18 * 9000000;
-            const konstant22 = 0.15 * 2200000;
-            const totalRange13TaxableIncome =
-              range13TaxableIncome3 + konstant11 + konstant22;
-            setThirdTax(totalRange13TaxableIncome);
-          }
-          if (range13TaxableIncome < 9000000) {
-            const range13TaxableIncome4 = 0.18 * range13TaxableIncome;
-            const konstant33 = 0.15 * 2200000;
-            const totalRange13TaxableIncome2 =
-              range13TaxableIncome4 + konstant33;
-            setFourthTax(totalRange13TaxableIncome2);
-          }
-        }
-        // fourth tax deduction bracket range 25000000 and below @23 percent
+      const rentPercent = parseFormattedNumber(rent) / 5;
+      const allDeductions = deductions + rentPercent;
+      const taxableIncome = Math.max(grossIncome - allDeductions, 0);
 
-        if (newTaxableIncome < 25000000) {
-          const bossman = newTaxableIncome - 2200000;
-          const realbossman = bossman - 9000000;
-          if (realbossman > 13000000) {
-            const badgirl = realbossman - 13000000;
-            const badboy = 0.23 * badgirl;
-            const normalValue111 = 0.15 * 2200000;
-            const normalValue222 = 0.18 * 9000000;
-            const normalValue333 = 0.21 * 13000000;
-            const totalbadpeople =
-              badboy + normalValue111 + normalValue222 + normalValue333;
-            setFifthTax(totalbadpeople);
-          }
-          if (realbossman <= 13000000) {
-            const cinemaHouse = 0.21 * realbossman;
-            const konsant1aa = 0.18 * 9000000;
-            const konstant2bb = 0.15 * 2200000;
-            const totalCinemaHouse = cinemaHouse + konsant1aa + konstant2bb;
-            setSixthTax(totalCinemaHouse);
-          }
-        }
-        // fifth tax deduction bracket range 25000000 and above @25 percent
-        if (newTaxableIncome >= 25000000) {
-          const badbelle = newTaxableIncome - 2200000;
-          const myoga = badbelle - 9000000;
-          const chief = myoga - 13000000;
-          if (chief > 25000000) {
-            const churchbus = chief - 25000000;
-            const hebrew = 0.25 * churchbus;
-            const churchNormalValue1 = 0.15 * 2200000;
-            const churchNormalValue2 = 0.18 * 9000000;
-            const churchNormalValue3 = 0.21 * 13000000;
-            const churchNormalValue4 = 0.23 * 25000000;
-            const totalChurchItem =
-              hebrew +
-              churchNormalValue1 +
-              churchNormalValue2 +
-              churchNormalValue3 +
-              churchNormalValue4;
-            setSeventhTax(totalChurchItem);
-          }
-          if (chief <= 25000000) {
-            const badguy = 0.23 * chief;
-            const normalValue1 = 0.15 * 2200000;
-            const normalValue2 = 0.18 * 9000000;
-            const normalValue3 = 0.21 * 13000000;
-            const totalNormalValue =
-              badguy + normalValue1 + normalValue2 + normalValue3;
-            setEightTax(totalNormalValue);
-          }
-        }
+      setDisplayTaxableIncome(taxableIncome.toFixed(3));
+      setMonthlyIncome((grossIncome / 12).toFixed(3));
+      setAnnualTax(calculateAnnualPaye(taxableIncome));
 
-        // displaying monthly income
-        const monthlySalary = parseFloat(grossInput) / 12;
-        setMonthlyIncome(monthlySalary.toFixed(3));
+      if (allDeductions > 0.3 * grossIncome) {
+        setError(
+          "Note: Your deductions are currently more than 30% of your Gross Income. Please review them.",
+        );
       }
     } catch (err) {
-      setError("Failed to calculate you paye Tax" + err.message);
+      setDisplayTaxableIncome(0);
+      setMonthlyIncome(0);
+      setAnnualTax(0);
+      setError("Failed to calculate your PAYE tax: " + err.message);
+    } finally {
+      setIsCalculating(false);
     }
   };
 
@@ -194,11 +142,15 @@ const PayeCalculator = () => {
                 Personal Income Tax Calculator
               </h1>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">
-                Calculate your PAYE liability in seconds using the current Nigerian tax rules.
-                Add deductions such as pension, NHF, NHIS, rent, insurance, and other contributions to get a clearer picture of your taxable income.
+                Calculate your PAYE liability in seconds using the current
+                Nigerian tax rules. Add deductions such as pension, NHF, NHIS,
+                rent, insurance, and other contributions to get a clearer
+                picture of your taxable income.
               </p>
               <p className="mt-6 rounded-3xl border border-slate-700 bg-slate-950/80 px-5 py-4 text-sm leading-6 text-slate-300 shadow-inner">
-                Note: Income below ₦800,000 is not taxable. Total deductions should generally remain below 30% of gross income for compliance.
+                Note: Income below ₦800,000 is not taxable. Total deductions
+                should generally remain below 30% of gross income for
+                compliance.
               </p>
             </div>
 
@@ -228,44 +180,62 @@ const PayeCalculator = () => {
 
             <div className="grid gap-6">
               <div className="rounded-3xl bg-slate-50 p-6">
-                <label className="mb-3 block text-sm font-medium text-slate-700" htmlFor="grossAnnualIncome">
+                <label
+                  className="mb-3 block text-sm font-medium text-slate-700"
+                  htmlFor="grossAnnualIncome"
+                >
                   Annual gross income (₦)
                 </label>
                 <input
                   id="grossAnnualIncome"
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   placeholder="Enter annual gross income"
                   value={grossInput}
-                  onChange={(e) => setGrossInput(e.target.value)}
+                  onChange={(e) =>
+                    setGrossInput(formatDigitsWithCommas(e.target.value))
+                  }
                   className="w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
               </div>
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="nhf">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="nhf"
+                  >
                     NHF contribution
                   </label>
                   <input
                     id="nhf"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={nhfInput}
-                    onChange={(e) => setNhfInput(e.target.value)}
+                    onChange={(e) =>
+                      setNhfInput(formatDigitsWithCommas(e.target.value))
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
 
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="nhis">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="nhis"
+                  >
                     NHIS contribution
                   </label>
                   <input
                     id="nhis"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={nhisInput}
-                    onChange={(e) => setNhisInput(e.target.value)}
+                    onChange={(e) =>
+                      setNhisInput(formatDigitsWithCommas(e.target.value))
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
@@ -273,29 +243,43 @@ const PayeCalculator = () => {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="pension">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="pension"
+                  >
                     Pension contribution
                   </label>
                   <input
                     id="pension"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={pensionInput}
-                    onChange={(e) => setPensionInput(e.target.value)}
+                    onChange={(e) =>
+                      setPensionInput(formatDigitsWithCommas(e.target.value))
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
 
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="interest">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="interest"
+                  >
                     Loan interest
                   </label>
                   <input
                     id="interest"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={loanInterestInput}
-                    onChange={(e) => setLoanInterestInput(e.target.value)}
+                    onChange={(e) =>
+                      setLoanInterestInput(
+                        formatDigitsWithCommas(e.target.value),
+                      )
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
@@ -303,59 +287,84 @@ const PayeCalculator = () => {
 
               <div className="grid gap-6 md:grid-cols-2">
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="insurance">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="insurance"
+                  >
                     Life insurance
                   </label>
                   <input
                     id="insurance"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={lifeInsuranceInput}
-                    onChange={(e) => setLifeInsuranceInput(e.target.value)}
+                    onChange={(e) =>
+                      setLifeInsuranceInput(
+                        formatDigitsWithCommas(e.target.value),
+                      )
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
 
                 <div className="rounded-3xl bg-slate-50 p-5">
-                  <label className="block text-sm font-medium text-slate-700" htmlFor="rent">
+                  <label
+                    className="block text-sm font-medium text-slate-700"
+                    htmlFor="rent"
+                  >
                     Annual rent
                   </label>
                   <input
                     id="rent"
-                    type="number"
+                    type="text"
+                    inputMode="numeric"
                     placeholder="0"
                     value={rent}
-                    onChange={(e) => setRent(e.target.value)}
+                    onChange={(e) =>
+                      setRent(formatDigitsWithCommas(e.target.value))
+                    }
                     className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                   />
                 </div>
               </div>
 
               <div className="rounded-3xl bg-slate-50 p-5">
-                <label className="block text-sm font-medium text-slate-700" htmlFor="other">
+                <label
+                  className="block text-sm font-medium text-slate-700"
+                  htmlFor="other"
+                >
                   Other deductions
                 </label>
                 <input
                   id="other"
-                  type="number"
+                  type="text"
+                  inputMode="numeric"
                   placeholder="0"
                   value={other}
-                  onChange={(e) => setOther(e.target.value)}
+                  onChange={(e) =>
+                    setOther(formatDigitsWithCommas(e.target.value))
+                  }
                   className="mt-3 w-full rounded-3xl border border-slate-200 bg-white px-4 py-3 text-slate-900 outline-none transition focus:border-blue-500 focus:ring-2 focus:ring-blue-200"
                 />
               </div>
 
               <div className="rounded-3xl border border-slate-200 bg-slate-50 p-5">
                 <p className="text-sm leading-6 text-slate-600">
-                  Total eligible deductions should be supported by valid documentation and ideally kept below 30% of your gross income.
+                  Total eligible deductions should be supported by valid
+                  documentation and ideally kept below 30% of your gross income.
                 </p>
               </div>
 
               <button
+                type="button"
                 onClick={handleSubmit}
-                className="w-full rounded-3xl bg-blue-600 px-6 py-4 text-base font-semibold text-white shadow-xl shadow-blue-500/20 transition hover:bg-blue-700"
+                disabled={isCalculating}
+                className="w-full rounded-3xl cursor-pointer bg-blue-600 px-6 py-4 text-base font-semibold text-white shadow-xl shadow-blue-500/20 transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-slate-400 disabled:shadow-none"
               >
-                Calculate personal income tax
+                {isCalculating
+                  ? "Calculating personal income tax..."
+                  : "Calculate personal income tax"}
               </button>
 
               {error && (
@@ -374,44 +383,36 @@ const PayeCalculator = () => {
               <h2 className="mt-4 text-2xl font-semibold">Your PAYE summary</h2>
               <div className="mt-8 grid gap-4">
                 <div className="rounded-3xl bg-slate-900 px-5 py-5">
-                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Taxable income</p>
-                  <p className="mt-3 text-3xl font-semibold text-emerald-400">₦ {(displayTaxableIncome / 1).toFixed(3)}</p>
-                </div>
-                <div className="rounded-3xl bg-slate-900 px-5 py-5">
-                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Annual PAYE</p>
-                  <p className="mt-3 text-3xl font-semibold text-rose-400">
-                    ₦
-                    {(
-                      firstTax / 1 ||
-                      secondTax / 1 ||
-                      thirdTax / 1 ||
-                      fourthTax / 1 ||
-                      fifthTax / 1 ||
-                      sixthTax / 1 ||
-                      seventhTax / 1 ||
-                      eightTax / 1
-                    ).toFixed(3)}
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
+                    Taxable income
+                  </p>
+                  <p className="mt-3 text-3xl font-semibold text-emerald-400">
+                    ₦ {formatMoney(displayTaxableIncome)}
                   </p>
                 </div>
                 <div className="rounded-3xl bg-slate-900 px-5 py-5">
-                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Monthly PAYE</p>
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
+                    Annual PAYE
+                  </p>
                   <p className="mt-3 text-3xl font-semibold text-rose-400">
-                    ₦
-                    {(
-                      firstTax / 12 ||
-                      secondTax / 12 ||
-                      thirdTax / 12 ||
-                      fourthTax / 12 ||
-                      fifthTax / 12 ||
-                      sixthTax / 12 ||
-                      seventhTax / 12 ||
-                      eightTax / 12
-                    ).toFixed(3)}
+                    ₦{formatMoney(annualTax)}
                   </p>
                 </div>
                 <div className="rounded-3xl bg-slate-900 px-5 py-5">
-                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">Monthly income</p>
-                  <p className="mt-3 text-3xl font-semibold text-emerald-400">₦ {(monthlyIncome / 1).toFixed(3)}</p>
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
+                    Monthly PAYE
+                  </p>
+                  <p className="mt-3 text-3xl font-semibold text-rose-400">
+                    ₦{formatMoney(annualTax / 12)}
+                  </p>
+                </div>
+                <div className="rounded-3xl bg-slate-900 px-5 py-5">
+                  <p className="text-sm uppercase tracking-[0.24em] text-slate-400">
+                    Monthly income
+                  </p>
+                  <p className="mt-3 text-3xl font-semibold text-emerald-400">
+                    ₦ {formatMoney(monthlyIncome)}
+                  </p>
                 </div>
               </div>
             </div>
@@ -422,13 +423,16 @@ const PayeCalculator = () => {
               </p>
               <ul className="mt-6 space-y-4 text-sm leading-7 text-slate-600">
                 <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-                  Keep your deductions accurate to avoid overstating your taxable income.
+                  Keep your deductions accurate to avoid overstating your
+                  taxable income.
                 </li>
                 <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-                  The first ₦800,000 of your taxable income is not subject to PAYE.
+                  The first ₦800,000 of your taxable income is not subject to
+                  PAYE.
                 </li>
                 <li className="rounded-3xl border border-slate-200 bg-slate-50 p-4">
-                  If deductions exceed 30% of gross income, review them for compliance.
+                  If deductions exceed 30% of gross income, review them for
+                  compliance.
                 </li>
               </ul>
             </div>
