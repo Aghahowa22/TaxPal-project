@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Landmark, ArrowRight } from "lucide-react";
+import { Landmark, Lock } from "lucide-react";
 
 const Footer = () => {
   const quickLinks = [
@@ -89,7 +89,7 @@ const Footer = () => {
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
               <div>
                 <p className="text-lg font-semibold text-white">
-                  Stay informed
+                  Stay informed coming soon
                 </p>
                 <p className="mt-1 text-sm text-slate-300">
                   Get practical tax updates and product news.
@@ -105,10 +105,11 @@ const Footer = () => {
                 />
                 <button
                   type="button"
-                  className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition hover:bg-blue-500"
+                  disabled
+                  className="inline-flex h-11 items-center justify-center cursor-pointer gap-2 rounded-xl bg-blue-600 px-4 text-sm font-medium text-white transition hover:bg-blue-500"
                 >
                   Subscribe
-                  <ArrowRight className="h-4 w-4" />
+                  <Lock className="h-4 w-4" />
                 </button>
               </div>
             </div>
