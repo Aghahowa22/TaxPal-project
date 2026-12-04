@@ -6,12 +6,12 @@ import {
   BriefcaseBusiness,
   Check,
   ShieldCheck,
-  Sparkles,
   Star,
+  BookCheck,
 } from "lucide-react";
-import heroPhoto4 from "../assets/asian.jpg";
-import heroPhoto5 from "../assets/black.jpg";
-import heroPhoto6 from "../assets/woman.jpg";
+import heroPhoto4 from "../assets/asian-optimized.webp";
+import heroPhoto5 from "../assets/black-optimized.webp";
+import heroPhoto6 from "../assets/woman-optimized.webp";
 import Footer from "../component/Footer";
 
 const features = [
@@ -76,7 +76,7 @@ const Landing = () => {
           <div className="grid items-center gap-12 lg:grid-cols-[1.08fr_0.92fr]">
             <div>
               <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-3 py-1.5 text-sm font-medium text-blue-700">
-                <Sparkles className="h-4 w-4" />
+                <BookCheck className="h-4 w-4" />
                 Built for modern businesses
               </div>
 
@@ -335,6 +335,8 @@ const Landing = () => {
                 <img
                   src={image}
                   alt={name}
+                  loading="lazy"
+                  decoding="async"
                   className="h-11 w-11 rounded-full object-cover"
                 />
                 <div>

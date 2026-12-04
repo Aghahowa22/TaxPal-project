@@ -48,168 +48,186 @@ const Login = () => {
   };
 
   return (
-    <div>
-      <div className=" container mx-auto px-4 py-20">
-        <div className=" flex justify-center items-center gap-20">
-          {/* login imag */}
-          <div className="xl:flex  w-2xl rounded-lg hidden">
+    <main className="min-h-[calc(100vh-80px)] bg-slate-50 px-4 py-10 sm:py-14">
+      <div className="mx-auto max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_420px]">
+          {/* login image */}
+          <div className="hidden overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-[0_20px_50px_-25px_rgba(15,23,42,0.35)] lg:block">
             <SwiperHook />
           </div>
-          {/* form logo */}
-          <div className="flex flex-col items-center border border-gray-300 rounded-xl p-5">
-            <div className="flex justify-center items-center text-2xl py-3 ">
-              <Landmark className="h-8 w-10 text-blue-600 " />
+
+          {/* login form */}
+          <section className="mx-auto w-full max-w-md rounded-3xl border border-slate-200 bg-white p-6 shadow-[0_20px_50px_-25px_rgba(15,23,42,0.28)] sm:p-8">
+            <div className="mb-7 flex justify-center items-center text-2xl">
+              <Landmark className="h-8 w-10 text-blue-600" />
               <div className="flex items-center">
                 <span className="font-bold">Tax</span>
-                <span className="text-blue-600 font-extrabold">PaL</span>
+                <span className="font-extrabold text-blue-600">PaL</span>
               </div>
             </div>
-            {/* form header */}
-            <div>
-              <h4 className="text-center text-lg ">Welcome back user!</h4>
-              <p className="text-center py-5">
-                Dont't have an Account?
-                <Link to="/signup" className="text-blue-600 px-2">
-                  Sign up
+
+            <div className="mb-6">
+              <h1 className="text-center text-2xl font-bold tracking-tight text-slate-900">
+                Welcome back
+              </h1>
+              <p className="mt-2 text-center text-sm text-slate-500">
+                Don&apos;t have an account?{" "}
+                <Link
+                  to="/signup"
+                  className="font-semibold text-blue-600 hover:text-blue-700"
+                >
+                  Create one
                 </Link>
-                for a free trial.
               </p>
             </div>
-            {/* displayed errored message */}
+
             <div className="w-full">
               {error && (
-                <div className="bg-red-50 text-red-700 p-3 rounded-md mb-4 text-sm">
+                <div
+                  role="alert"
+                  className="mb-5 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
+                >
                   {error}
                 </div>
               )}
-              {/* login form */}
-              <form onSubmit={handleSubmit}>
+
+              <form onSubmit={handleSubmit} className="space-y-5">
                 <div>
                   <label
                     htmlFor="email"
-                    className="block text-sm font-medium mb-1"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
                   >
-                    Email
+                    Email address
                   </label>
-
-                  <div className="flex items-center relative">
-                    <Mail className="h-5 w-4 text-gray-500 absolute left-2 " />
+                  <div className="relative">
+                    <Mail className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
                     <input
                       id="email"
                       type="email"
-                      className="w-full px-7 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute"
-                      placeholder="you@example"
+                      autoComplete="email"
+                      className="h-12 w-full rounded-xl border border-slate-300 bg-slate-50 pl-11 pr-4 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                      placeholder="you@example.com"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                     />
                   </div>
+                </div>
 
-                  <div className="py-5">
-                    <label
-                      htmlFor="password"
-                      className="block text-sm font-medium mb-1"
+                <div>
+                  <label
+                    htmlFor="password"
+                    className="mb-2 block text-sm font-semibold text-slate-700"
+                  >
+                    Password
+                  </label>
+                  <div className="relative">
+                    <LockKeyhole className="absolute left-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+                    <input
+                      id="password"
+                      type={showPassword ? "text" : "password"}
+                      autoComplete="current-password"
+                      className="h-12 w-full rounded-xl border border-slate-300 bg-slate-50 pl-11 pr-12 text-slate-900 outline-none transition placeholder:text-slate-400 focus:border-blue-500 focus:bg-white focus:ring-4 focus:ring-blue-100"
+                      placeholder="Enter your password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                    />
+                    <button
+                      type="button"
+                      onClick={visiblePassword}
+                      aria-label={
+                        showPassword ? "Hide password" : "Show password"
+                      }
+                      className="absolute right-3 top-1/2 flex h-8 w-8 -translate-y-1/2 items-center justify-center rounded-lg text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
                     >
-                      Password
-                    </label>
-                    <div className="flex items-center relative">
-                      <LockKeyhole className="h-5 w-4 absolute left-2 text-gray-500" />
-                      <input
-                        id="password"
-                        type={showPassword ? "text" : "password"}
-                        className="w-full px-7 relative items-center py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2  focus:ring-blue-600 placeholder:absolute placeholder:top-3.5 "
-                        placeholder="********"
-                        value={password}
-                        onChange={(e) => setPassword(e.target.value)}
-                      />
-                      <div
-                        onClick={visiblePassword}
-                        className="absolute bottom-[28%] left-[92%] text-gray-500  cursor-pointer"
-                      >
-                        {showPassword ? (
-                          <Eye className=" h-5 w-4 " />
-                        ) : (
-                          <EyeOff className=" h-5 w-4 " />
-                        )}
-                      </div>
-                    </div>
+                      {showPassword ? (
+                        <Eye className="h-5 w-5" />
+                      ) : (
+                        <EyeOff className="h-5 w-5" />
+                      )}
+                    </button>
                   </div>
                 </div>
-                {/* check input */}
+
                 <div className="flex items-center justify-between">
-                  <div className="flex items-center  space-x-2 cursor-pointer">
+                  <div className="flex items-center gap-2">
                     <input
                       id="checkbox"
                       type="checkbox"
                       checked={check}
                       onChange={handleCheckBoxChange}
+                      className="h-4 w-4 cursor-pointer rounded border-slate-300 text-blue-600 focus:ring-blue-500"
                     />
-                    <label htmlFor="checkbox" className="text-sm font-medium">
+                    <label
+                      htmlFor="checkbox"
+                      className="cursor-pointer text-sm text-slate-600"
+                    >
                       Remember me
                     </label>
                   </div>
-                  {/* forgot password */}
-                  <div>
-                    <Link
-                      to="/forgotpassword"
-                      className="text-sm font-medium text-blue-700 cursor-pointer hover:opacity-70"
-                    >
-                      forgot password?
-                    </Link>
-                  </div>
+                  <Link
+                    to="/forgotpassword"
+                    className="text-sm font-semibold text-blue-600 hover:text-blue-700"
+                  >
+                    Forgot password?
+                  </Link>
                 </div>
-                {/* login button */}
+
                 <button
-                  className="w-full bg-blue-600 text-white py-2
-                      rounded-md hover:bg-blue-700 transition-colors focus:outline-none
-                      focus:ring-2 focus:ring-blue-500 focus:ring-offset-2 disabled:opacity-50
-                      disabled:cursor-not-allowed mt-4 cursor-pointer"
+                  className="h-12 w-full cursor-pointer rounded-xl bg-blue-600 font-semibold text-white shadow-sm transition hover:bg-blue-700 focus:outline-none focus:ring-4 focus:ring-blue-200 disabled:cursor-not-allowed disabled:opacity-60"
                   type="submit"
                   disabled={loading}
                 >
                   {loading ? "Please wait..." : "Log in"}
                 </button>
               </form>
-              <div className="flex justify-center py-1">or</div>
-              {/* google login service */}
-              <div className="py-1 cursor-pointer" onClick={googleLogin}>
-                <div className="w-full flex justify-center items-center space-x-2 p-2 border border-gray-300 rounded-lg hover:opacity-65">
-                  {/* google img svg */}
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    x="0px"
-                    y="0px"
-                    width="20"
-                    height="20"
-                    viewBox="0 0 48 48"
-                  >
-                    <path
-                      fill="#FFC107"
-                      d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
-                    ></path>
-                    <path
-                      fill="#FF3D00"
-                      d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"
-                    ></path>
-                    <path
-                      fill="#4CAF50"
-                      d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"
-                    ></path>
-                    <path
-                      fill="#1976D2"
-                      d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
-                    ></path>
-                  </svg>
-                  <p>Sign in with Google</p>
-                </div>
+
+              <div className="my-5 flex items-center gap-3">
+                <div className="h-px flex-1 bg-slate-200" />
+                <span className="text-xs font-medium uppercase tracking-wider text-slate-400">
+                  or continue with
+                </span>
+                <div className="h-px flex-1 bg-slate-200" />
               </div>
+
+              <button
+                type="button"
+                onClick={googleLogin}
+                className="flex h-12 w-full cursor-pointer items-center justify-center gap-3 rounded-xl border border-slate-300 bg-white text-sm font-semibold text-slate-700 transition hover:border-slate-400 hover:bg-slate-50"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  width="20"
+                  height="20"
+                  viewBox="0 0 48 48"
+                  aria-hidden="true"
+                >
+                  <path
+                    fill="#FFC107"
+                    d="M43.611,20.083H42V20H24v8h11.303c-1.649,4.657-6.08,8-11.303,8c-6.627,0-12-5.373-12-12c0-6.627,5.373-12,12-12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C12.955,4,4,12.955,4,24c0,11.045,8.955,20,20,20c11.045,0,20-8.955,20-20C44,22.659,43.862,21.35,43.611,20.083z"
+                  />
+                  <path
+                    fill="#FF3D00"
+                    d="M6.306,14.691l6.571,4.819C14.655,15.108,18.961,12,24,12c3.059,0,5.842,1.154,7.961,3.039l5.657-5.657C34.046,6.053,29.268,4,24,4C16.318,4,9.656,8.337,6.306,14.691z"
+                  />
+                  <path
+                    fill="#4CAF50"
+                    d="M24,44c5.166,0,9.86-1.977,13.409-5.192l-6.19-5.238C29.211,35.091,26.715,36,24,36c-5.202,0-9.619-3.317-11.283-7.946l-6.522,5.025C9.505,39.556,16.227,44,24,44z"
+                  />
+                  <path
+                    fill="#1976D2"
+                    d="M43.611,20.083H42V20H24v8h11.303c-0.792,2.237-2.231,4.166-4.087,5.571c0.001-0.001,0.002-0.001,0.003-0.002l6.19,5.238C36.971,39.205,44,34,44,24C44,22.659,43.862,21.35,43.611,20.083z"
+                  />
+                </svg>
+                Sign in with Google
+              </button>
             </div>
-          </div>
+          </section>
         </div>
       </div>
-      <div className="hidden md:block">
+      <div className="hidden md:block mt-10">
         <Footer />
       </div>
-    </div>
+    </main>
   );
 };
 
