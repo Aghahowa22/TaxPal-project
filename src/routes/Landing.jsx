@@ -80,14 +80,14 @@ const Landing = () => {
                 Built for modern businesses
               </div>
 
-              <h1 className="max-w-xl text-4xl font-black tracking-tight text-slate-900 sm:text-5xl lg:text-7xl">
-                Accounting <span className="text-blue-600">made simple</span>
+              <h1 className="max-w-xl text-3xl font-black tracking-tight text-slate-900 sm:text-4xl lg:text-6xl">
+                Tax and Accounting <span className="text-blue-600">made simple</span>
                 <br />
                 for ambitious teams.
               </h1>
 
               <p className="mt-6 max-w-xl text-base leading-7 text-slate-600 sm:text-lg">
-                TaxPaL makes bookkeeping, tax planning, and finance tracking
+                TaxPaL makes book-keeping, tax planning, and finance tracking
                 feel effortless—so you can stay compliant without the chaos.
               </p>
 
